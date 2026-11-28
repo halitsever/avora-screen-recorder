@@ -17,7 +17,7 @@ faq:
 
 <DocSection id="top" kicker="Mac screen recorder with audio">
 
-# Record your screen, your voice and your Mac's sound.
+# A Mac screen recorder with audio: your screen, your voice and your Mac's sound.
 
 Avora is free, open source screen and audio recording software for Mac. It records your microphone and the sound your Mac plays, each on its own track, with no virtual audio driver to install. It also zooms in on your clicks, adds a camera bubble and writes captions, so the video is ready when you press stop.
 
@@ -91,7 +91,7 @@ MP4 (H.264 or HEVC), ProRes 422 HQ or GIF, up to 4K, in the recording's own shap
 
 ## Avora and the other ways to record.
 
-| | Avora | Screenshot toolbar and QuickTime | OBS Studio | Screen Studio |
+| | Avora | Screenshot toolbar and QuickTime Player | OBS Studio | Screen Studio |
 | --- | --- | --- | --- | --- |
 | Price | Free, open source | Free, built in | Free, open source | Paid subscription |
 | Microphone | Yes | Yes | Yes | Yes |
