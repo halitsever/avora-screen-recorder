@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Testing
 import ZoomEngine
@@ -110,6 +111,25 @@ private func makeRecording(_ name: String, in root: URL) throws -> RecordingFold
     return folder
 }
 
+/// Two plain frames, enough for the exporter.
+private func writeVideo(to url: URL) async throws {
+    try? FileManager.default.removeItem(at: url)
+    let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    let input = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 320, AVVideoHeightKey: 192])
+    let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
+    writer.add(input)
+    writer.startWriting()
+    writer.startSession(atSourceTime: .zero)
+    for second in 0..<2 {
+        var buffer: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 320, 192, kCVPixelFormatType_32BGRA, nil, &buffer)
+        while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(5)) }
+        adaptor.append(try #require(buffer), withPresentationTime: CMTime(value: CMTimeValue(second), timescale: 1))
+    }
+    input.markAsFinished()
+    await writer.finishWriting()
+}
+
 @MainActor
 struct MCPActionsTests {
     private let root = FileManager.default.temporaryDirectory.appending(path: "avora-mcp-\(UUID().uuidString)", directoryHint: .isDirectory)
@@ -156,6 +176,14 @@ struct MCPActionsTests {
         #expect(await actions.run("export_video", ["format": "gif"]).isError)
         #expect(!actions.isWorking)
         #expect(await actions.run("get_status", [:]).text.contains("failed"))
+    }
+
+    @Test func aFinishedExportSaysSo() async throws {
+        let folder = try makeRecording("one", in: root)
+        try await writeVideo(to: folder.video)
+        let answer = await actions().run("export_video", ["format": "gif"])
+        #expect(!answer.isError && answer.text.contains(#""state" : "done""#))
+        #expect(FileManager.default.fileExists(atPath: root.appending(path: "video.gif").path))
     }
 
     @Test func nothingToStopIsAnError() async {

@@ -312,7 +312,7 @@ final class MCPActions {
         guard let result = current.result else {
             return ["state": "working", "next": key.hasPrefix("get_transcript") ? "Call get_transcript again in a while." : "Call get_status until last_task is done; it has the path of the video."]
         }
-        return try result.get()
+        return try result.get().merging(["state": "done"]) { own, _ in own }
     }
 
     /// Two decimals, as a decimal number so that JSON does not spell out 0.17000000000000001.
