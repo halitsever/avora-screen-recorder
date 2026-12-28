@@ -37,8 +37,6 @@ struct SliderRow: View {
 /// No backdrop, a gradient, solid color, a picture of your own or the desktop wallpaper, plus blur.
 struct BackdropSection: View {
     @ObservedObject var preferences: Preferences
-    /// Settings sends people to Avora's window for gradients; the editor lists them here.
-    var showsGallery = false
 
     private enum Kind: Hashable { case none, gradient, color, image, wallpaper }
 
@@ -53,16 +51,12 @@ struct BackdropSection: View {
 
     var body: some View {
         Section("Backdrop") {
-            if showsGallery {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
-                    ForEach(BackgroundPreset.all) { preset in
-                        Swatch(preset: preset, isSelected: preset.id == preferences.backgroundID, ring: Palette.foreground) {
-                            preferences.backgroundID = preset.id
-                        }
-                    }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 54), spacing: 6)], spacing: 6) {
+                ForEach(BackgroundPreset.all) { preset in
+                    Swatch(preset: preset, isSelected: preset.id == preferences.backgroundID) { preferences.backgroundID = preset.id }
                 }
-                .padding(.vertical, 2)
             }
+            .padding(.vertical, 2)
             Picker("Type", selection: Binding(get: { kind }, set: choose)) {
                 Text("None").tag(Kind.none)
                 Text("Gradient").tag(Kind.gradient)
@@ -72,11 +66,9 @@ struct BackdropSection: View {
             }
             switch kind {
             case .none:
-                Text("The recording fills the whole video, with no padding, corners or shadow.").font(.caption).foregroundStyle(.secondary)
+                Text("The recording fills the whole video.").font(.caption).foregroundStyle(.secondary)
             case .gradient:
-                if !showsGallery {
-                    Text("Pick a gradient in Avora's window or from the Background menu.").font(.caption).foregroundStyle(.secondary)
-                }
+                EmptyView()
             case .color:
                 ColorPicker("Color", selection: Binding(get: { color }, set: { preferences.backgroundID = Self.id(for: $0) }), supportsOpacity: false)
             case .image:
@@ -309,7 +301,7 @@ struct CaptionSection: View {
                 Text("Same as this Mac").tag("")
                 ForEach(languages, id: \.0) { Text($0.1).tag($0.0) }
             }
-            Text("Captions are made on export when either is on. Edit Last Recording lets you fix their words first.")
+            Text("Made on this Mac when the video is exported. You can fix the words in the editor.")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }

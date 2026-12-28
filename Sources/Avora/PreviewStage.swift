@@ -30,11 +30,11 @@ struct PreviewCamera: Equatable {
 struct PreviewStage: View {
     let preset: BackgroundPreset
     let mode: CaptureMode
-    let zoom: Double
+    let look: RenderSettings
     let showsCamera: Bool
-    let state: RecordingController.State
-    /// Changes every time the window opens.
-    let opening: Int
+    var state = RecordingController.State.idle
+    /// Changes every time the window opens; nil plays nothing by itself.
+    var opening: Int?
 
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @State private var camera = PreviewCamera()
@@ -55,11 +55,14 @@ struct PreviewStage: View {
     var body: some View {
         GeometryReader { proxy in
             let stage = proxy.size
-            let fit = preset.fill == .none ? 1 : 0.84
+            // Like OutputStyle, no backdrop means nothing to frame.
+            let isFramed = preset.fill != .none
+            let fit = isFramed ? 1 - look.padding * 2 : 1
             let desktop = CGSize(width: stage.width * fit, height: stage.height * fit)
             ZStack {
                 Image(nsImage: BackgroundThumbnails.image(for: preset, size: CGSize(width: 376, height: 235)))
                     .resizable()
+                    .blur(radius: isFramed ? look.backgroundBlur * 24 : 0, opaque: true)
                     // The backdrop moves a little less than the screen, as in the videos.
                     .scaleEffect(1 + (camera.scale - 1) * 0.125)
                     .id(preset.id)
@@ -68,13 +71,13 @@ struct PreviewStage: View {
                     .scaleEffect(camera.scale / Self.detail)
                     .frame(width: desktop.width, height: desktop.height)
                     .offset(camera.offset(for: desktop))
-                if showsCamera { cameraBubble }
+                if showsCamera { cameraBubble(in: stage) }
                 overlay
             }
             .frame(width: stage.width, height: stage.height)
             .overlay {
                 MouseArea { point in
-                    guard state == .idle, clicks > 0 || showsHint else { return }
+                    guard state == .idle, clicks > 0 || showsHint || opening == nil else { return }
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
                         pointer = camera.place(at: point, stage: stage, desktop: desktop)
                     }
@@ -91,6 +94,7 @@ struct PreviewStage: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: preset.id)
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: mode)
         .animation(.spring(response: 0.4, dampingFraction: 0.7), value: showsCamera)
+        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: look)
         .animation(.easeOut(duration: 0.25), value: showsHint)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Preview of a video with the \(preset.name) backdrop")
@@ -104,28 +108,32 @@ struct PreviewStage: View {
             .overlay(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
                     ClickRing(clicks: clicks, size: size.width * 0.07)
-                    PreviewPointer(u: size.width / 100 * 1.25)
+                    PreviewPointer(u: size.width / 100 * 0.85 * look.cursorScale).opacity(look.showsCursor ? 1 : 0)
                 }
                 .offset(x: pointer.x * size.width, y: pointer.y * size.height)
             }
             .frame(width: size.width, height: size.height)
-            .clipShape(RoundedRectangle(cornerRadius: preset.fill == .none ? 0 : 6 * Self.detail))
+            .clipShape(RoundedRectangle(cornerRadius: preset.fill == .none ? 0 : look.cornerRadius * size.width))
             .compositingGroup()
-            .shadow(color: .black.opacity(preset.fill == .none ? 0 : 0.4), radius: 12 * Self.detail, y: 6 * Self.detail)
+            .shadow(color: .black.opacity(preset.fill == .none ? 0 : look.shadow), radius: 12 * Self.detail, y: 6 * Self.detail)
     }
 
-    private var cameraBubble: some View {
-        Image(systemName: "person.fill")
-            .font(.system(size: 24))
+    private func cameraBubble(in stage: CGSize) -> some View {
+        let short = look.camera.size * min(stage.width, stage.height), ratio = look.camera.aspect.ratio
+        let size = ratio >= 1 ? CGSize(width: short * ratio, height: short) : CGSize(width: short, height: short / ratio)
+        let corner = look.camera.position.alignment
+        return Image(systemName: "person.fill")
+            .font(.system(size: short * 0.45))
             .foregroundStyle(.white.opacity(0.9))
-            .frame(width: 52, height: 52)
+            .frame(width: size.width, height: size.height)
             .background(LinearGradient(colors: [Color(rgb: 0x5B6B8C), Color(rgb: 0x2B3347)], startPoint: .top, endPoint: .bottom))
-            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .clipShape(RoundedRectangle(cornerRadius: short * look.camera.roundness))
             .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
-            .scaleEffect(camera.scale > 1 ? 0.75 : 1, anchor: .bottomTrailing)
-            .padding(12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-            .transition(.scale(scale: 0.4, anchor: .bottomTrailing).combined(with: .opacity))
+            .scaleEffect(camera.scale > 1 && look.camera.shrinksOnZoom ? 0.7 : 1, anchor: UnitPoint(corner))
+            .padding(10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: corner)
+            .allowsHitTesting(false)
+            .transition(.scale(scale: 0.4).combined(with: .opacity))
     }
 
     @ViewBuilder private var overlay: some View {
@@ -136,23 +144,23 @@ struct PreviewStage: View {
                     Text(timer.clock(at: context.date)).font(.system(size: 46, weight: .semibold, design: .rounded)).monospacedDigit()
                 }
                 Label(timer.isPaused ? "Paused" : "Recording", systemImage: timer.isPaused ? "pause.fill" : "circle.fill")
-                    .labelStyle(StatusLabelStyle(tint: timer.isPaused ? .white.opacity(0.7) : Brand.orange))
+                    .labelStyle(StatusLabelStyle(tint: timer.isPaused ? .white.opacity(0.7) : Palette.accentBright))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Brand.ink.opacity(0.72))
+            .background(Palette.background.opacity(0.72))
             .transition(.opacity)
         case .rendering:
             Label("Making your video", systemImage: "film")
                 .font(.system(size: 15, weight: .medium))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Brand.ink.opacity(0.72))
+                .background(Palette.background.opacity(0.72))
                 .transition(.opacity)
         case .idle, .starting:
             if showsHint, !hasTried {
                 Label("Click anywhere to zoom", systemImage: "cursorarrow.click")
                     .font(.system(size: 11.5, weight: .medium))
                     .padding(.horizontal, 11).padding(.vertical, 6)
-                    .background(Brand.ink.opacity(0.82), in: Capsule())
+                    .background(Palette.background.opacity(0.82), in: Capsule())
                     .padding(.bottom, 12)
                     .frame(maxHeight: .infinity, alignment: .bottom)
                     .allowsHitTesting(false)
@@ -164,6 +172,10 @@ struct PreviewStage: View {
     /// Opens close up, pulls back, then glides over and clicks, like the start of a finished video.
     private func play() {
         take?.cancel()
+        guard opening != nil else {
+            pointer = Self.demo
+            return
+        }
         guard !reducesMotion else {
             camera = PreviewCamera()
             pointer = Self.demo
@@ -199,7 +211,7 @@ struct PreviewStage: View {
 
     private func zoomIn(on place: CGPoint) {
         clicks += 1
-        withAnimation(reducesMotion ? nil : Self.glide) { camera = PreviewCamera(scale: zoom, focus: place) }
+        withAnimation(reducesMotion ? nil : Self.glide) { camera = PreviewCamera(scale: look.zoom, focus: place) }
     }
 
     /// False when another take began meanwhile.
@@ -285,7 +297,7 @@ private struct CaptureFrame: View {
                 }
                 .compositingGroup()
                 RoundedRectangle(cornerRadius: corner)
-                    .strokeBorder(Brand.orange, style: StrokeStyle(lineWidth: 0.005 * proxy.size.width, dash: mode == .area ? [0.016 * proxy.size.width, 0.01 * proxy.size.width] : []))
+                    .strokeBorder(Palette.accentBright, style: StrokeStyle(lineWidth: 0.005 * proxy.size.width, dash: mode == .area ? [0.016 * proxy.size.width, 0.01 * proxy.size.width] : []))
                     .frame(width: frame.width, height: frame.height)
                     .offset(x: frame.minX, y: frame.minY)
             }
@@ -310,5 +322,28 @@ extension RecordingTimer {
     func clock(at date: Date) -> String {
         let seconds = Int(elapsed(at: date))
         return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+}
+
+private extension CameraLook.Position {
+    var alignment: Alignment {
+        switch self {
+        case .topLeft: .topLeading
+        case .top: .top
+        case .topRight: .topTrailing
+        case .left: .leading
+        case .right: .trailing
+        case .bottomLeft: .bottomLeading
+        case .bottom: .bottom
+        case .bottomRight: .bottomTrailing
+        }
+    }
+}
+
+private extension UnitPoint {
+    init(_ alignment: Alignment) {
+        let x: Double = alignment.horizontal == .leading ? 0 : alignment.horizontal == .trailing ? 1 : 0.5
+        let y: Double = alignment.vertical == .top ? 0 : alignment.vertical == .bottom ? 1 : 0.5
+        self.init(x: x, y: y)
     }
 }

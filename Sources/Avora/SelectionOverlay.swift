@@ -153,7 +153,7 @@ private final class OverlayView: NSView {
         let button = NSButton(title: "Record", target: self, action: #selector(record))
         button.bezelStyle = .rounded
         button.keyEquivalent = "\r"
-        button.bezelColor = Brand.orangeColor
+        button.bezelColor = Palette.accentColor
         button.isHidden = true
         addSubview(button)
         return button
@@ -228,7 +228,7 @@ private final class OverlayView: NSView {
         if let hole = highlighted {
             let border = NSBezierPath(rect: hole.insetBy(dx: -1, dy: -1))
             border.lineWidth = 2
-            Brand.orangeColor.setStroke()
+            Palette.accentColor.setStroke()
             border.stroke()
             if let rect = overlay.selection ?? overlay.hovered?.rect {
                 drawPill("\(Int(rect.width)) × \(Int(rect.height))", centeredAt: CGPoint(x: hole.midX, y: min(hole.maxY + 18, bounds.maxY - 18)))

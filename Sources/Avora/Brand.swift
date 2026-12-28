@@ -3,12 +3,6 @@ import CoreImage
 import SwiftUI
 
 enum Brand {
-    static let orange = Color(rgb: 0xF26B1D)
-    static let peach = Color(rgb: 0xFFD3A1)
-    static let ink = Color(rgb: 0x121318)
-    static let inkColor = NSColor(srgbRed: 0x12 / 255, green: 0x13 / 255, blue: 0x18 / 255, alpha: 1)
-    static let orangeColor = NSColor(srgbRed: 0xF2 / 255, green: 0x6B / 255, blue: 0x1D / 255, alpha: 1)
-
     static var mark: NSImage? { NSImage(named: "AvoraMark") }
 
     /// Sora ships inside the app bundle; a plain `swift run` falls back to the system font.
@@ -54,7 +48,7 @@ enum BackgroundThumbnails {
     }
 }
 
-/// shadcn/ui's dark zinc colors for the editor and Settings, which leave color to what needs telling apart.
+/// shadcn/ui's dark zinc colors for every window, with the red of recording as the only accent.
 enum Palette {
     static let background = Color(rgb: 0x09090B)
     static let backgroundColor = NSColor(srgbRed: 0x09 / 255, green: 0x09 / 255, blue: 0x0B / 255, alpha: 1)
@@ -62,19 +56,48 @@ enum Palette {
     static let border = Color(rgb: 0x27272A)
     static let muted = Color(rgb: 0xA1A1AA)
     static let foreground = Color(rgb: 0xFAFAFA)
-    /// Controls take this instead of an accent color.
-    static let tint = Color(rgb: 0xE4E4E7)
+    /// Buttons and controls; dark enough for white text on it.
+    static let accent = Color(rgb: 0xDC2626)
+    static let accentColor = NSColor(srgbRed: 0xDC / 255, green: 0x26 / 255, blue: 0x26 / 255, alpha: 1)
+    /// Text and icons on the accent.
+    static let onAccent = Color.white
+    /// The dot and square on the record button.
+    static let recordMark = Color.white
+    /// Icons and lines on the dark background.
+    static let accentBright = Color(rgb: 0xF25555)
 }
 
-/// shadcn's primary button: near-white with dark text.
+/// The primary button: red with white text.
 struct SolidButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 13, weight: .medium))
-            .foregroundStyle(Palette.background)
+            .foregroundStyle(Palette.onAccent)
             .padding(.horizontal, 14).frame(height: 30)
-            .background(Palette.foreground.opacity(configuration.isPressed ? 0.85 : isEnabled ? 1 : 0.5), in: RoundedRectangle(cornerRadius: 7))
+            .background(Palette.accent.opacity(configuration.isPressed ? 0.85 : isEnabled ? 1 : 0.5), in: RoundedRectangle(cornerRadius: 7))
+    }
+}
+
+/// Toolbar buttons that only show a background under the mouse.
+struct QuietButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration) }
+
+    private struct Face: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+        @State private var isHovered = false
+
+        var body: some View {
+            configuration.label
+                .font(.system(size: 13))
+                .foregroundStyle(Palette.foreground.opacity(isEnabled ? 0.9 : 0.35))
+                .padding(.horizontal, 9).frame(minWidth: 30).frame(height: 30)
+                .background(.white.opacity(configuration.isPressed ? 0.14 : isHovered && isEnabled ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 7))
+                .contentShape(Rectangle())
+                .onHover { isHovered = $0 }
+                .animation(.easeOut(duration: 0.12), value: isHovered)
+        }
     }
 }

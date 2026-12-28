@@ -65,7 +65,7 @@ struct EditorInspector: View {
                     SelectionPane(model: model)
                 case .backdrop:
                     Form {
-                        BackdropSection(preferences: preferences, showsGallery: true)
+                        BackdropSection(preferences: preferences)
                         FrameSection(settings: $preferences.settings, showsShape: true)
                     }
                     .formStyle(.grouped)

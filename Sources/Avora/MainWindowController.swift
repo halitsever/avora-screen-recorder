@@ -43,7 +43,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
-        window.backgroundColor = Brand.inkColor
+        window.backgroundColor = Palette.backgroundColor
         window.appearance = NSAppearance(named: .darkAqua)
 
         // The titlebar height differs between macOS releases, so measure it instead of assuming.

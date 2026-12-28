@@ -22,7 +22,7 @@ struct MainView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            PreviewStage(preset: tried ?? preferences.background, mode: preferences.captureMode, zoom: preferences.settings.zoom,
+            PreviewStage(preset: tried ?? preferences.background, mode: preferences.captureMode, look: preferences.settings,
                          showsCamera: preferences.cameraID != nil, state: controller.state, opening: opening.count)
             BackdropStrip(preferences: preferences, tried: $tried)
             HStack(spacing: 8) {
@@ -37,10 +37,25 @@ struct MainView: View {
         .padding(.top, titlebarHeight + 6)
         .overlay(alignment: .top) { header }
         .frame(width: Self.width)
-        .background(Brand.ink)
+        .background(alignment: .top) { glow }
+        .background(Palette.background)
         .foregroundStyle(Color(white: 0.93))
         .preferredColorScheme(.dark)
         .animation(.easeOut(duration: 0.2), value: controller.state == .idle)
+    }
+
+    /// The backdrop's own colors spill softly into the window.
+    private var glow: some View {
+        let preset = tried ?? preferences.background
+        return Image(nsImage: BackgroundThumbnails.image(for: preset, size: CGSize(width: 376, height: 235)))
+            .resizable()
+            .frame(height: 300)
+            .blur(radius: 60)
+            .opacity(preset.fill == .none ? 0 : 0.4)
+            .id(preset.id)
+            .transition(.opacity)
+            .animation(.easeOut(duration: 0.35), value: preset.id)
+            .accessibilityHidden(true)
     }
 
     /// Shares the title bar with the window buttons.
@@ -226,10 +241,10 @@ private struct SourceIcon: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 14))
-            .foregroundStyle(isOn ? Brand.orange : .white.opacity(isHovered ? 0.9 : 0.55))
+            .foregroundStyle(isOn ? Palette.accentBright : .white.opacity(isHovered ? 0.9 : 0.55))
             .contentTransition(.symbolEffect(.replace))
             .frame(width: 38, height: 46)
-            .background(isOn ? Brand.orange.opacity(0.16) : .white.opacity(isHovered ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 8))
+            .background(isOn ? Palette.accent.opacity(0.2) : .white.opacity(isHovered ? 0.08 : 0), in: RoundedRectangle(cornerRadius: 8))
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
             .animation(.easeOut(duration: 0.15), value: isOn)
@@ -239,7 +254,6 @@ private struct SourceIcon: View {
 struct Swatch: View {
     let preset: BackgroundPreset
     let isSelected: Bool
-    var ring = Brand.orange
     let select: () -> Void
 
     var body: some View {
@@ -250,7 +264,7 @@ struct Swatch: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.white.opacity(0.12), lineWidth: 0.5))
                 .padding(3)
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(isSelected ? ring : .clear, lineWidth: 2))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(isSelected ? Palette.foreground : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
         .help(preset.name)
@@ -276,15 +290,15 @@ private struct RecordControl: View {
         case .idle:
             Button { Task { await controller.toggle() } } label: {
                 HStack(spacing: 9) {
-                    Circle().fill(.white).frame(width: 10, height: 10)
+                    Circle().fill(Palette.recordMark).frame(width: 10, height: 10)
                     Text(title).contentTransition(.opacity)
                     Text(Shortcut.toggleRecording.display).font(.system(size: 11)).opacity(0.75)
                 }
             }
-            .buttonStyle(PrimaryButtonStyle(fill: Brand.orange, text: .white))
+            .buttonStyle(PrimaryButtonStyle())
 
         case .starting:
-            Button("Starting…") {}.buttonStyle(PrimaryButtonStyle(fill: Brand.orange.opacity(0.5), text: .white)).disabled(true)
+            Button("Starting…") {}.buttonStyle(PrimaryButtonStyle()).disabled(true)
 
         case .recording(let timer):
             HStack(spacing: 8) {
@@ -298,11 +312,11 @@ private struct RecordControl: View {
                     .accessibilityLabel("Restart Recording")
                 Button { Task { await controller.toggle() } } label: {
                     HStack(spacing: 9) {
-                        RoundedRectangle(cornerRadius: 2).fill(Brand.ink).frame(width: 10, height: 10)
+                        RoundedRectangle(cornerRadius: 2).fill(Palette.recordMark).frame(width: 10, height: 10)
                         Text("Stop Recording")
                     }
                 }
-                .buttonStyle(PrimaryButtonStyle(fill: Color(white: 0.93), text: Brand.ink))
+                .buttonStyle(PrimaryButtonStyle())
             }
 
         case .rendering(let progress):
@@ -310,9 +324,9 @@ private struct RecordControl: View {
                 .font(.system(size: 13.5, weight: .semibold)).monospacedDigit()
                 .frame(maxWidth: .infinity).frame(height: 44)
                 .background(alignment: .leading) {
-                    GeometryReader { Rectangle().fill(Brand.orange).frame(width: $0.size.width * progress) }
+                    GeometryReader { Rectangle().fill(Palette.accent).frame(width: $0.size.width * progress) }
                 }
-                .background(Brand.orange.opacity(0.25))
+                .background(Palette.accent.opacity(0.3))
                 .clipShape(RoundedRectangle(cornerRadius: 11))
                 .animation(.linear(duration: 0.2), value: progress)
         }
@@ -320,25 +334,21 @@ private struct RecordControl: View {
 }
 
 private struct PrimaryButtonStyle: ButtonStyle {
-    let fill: Color
-    let text: Color
-
     func makeBody(configuration: Configuration) -> some View {
-        Face(configuration: configuration, fill: fill, text: text)
+        Face(configuration: configuration)
     }
 
     private struct Face: View {
         let configuration: Configuration
-        let fill: Color
-        let text: Color
+        @Environment(\.isEnabled) private var isEnabled
         @State private var isHovered = false
 
         var body: some View {
             configuration.label
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(text)
+                .foregroundStyle(Palette.onAccent)
                 .frame(maxWidth: .infinity).frame(height: 44)
-                .background(fill, in: RoundedRectangle(cornerRadius: 11))
+                .background(Palette.accent.opacity(isEnabled ? 1 : 0.5), in: RoundedRectangle(cornerRadius: 11))
                 .brightness(configuration.isPressed ? -0.06 : isHovered ? 0.05 : 0)
                 .scaleEffect(configuration.isPressed ? 0.98 : 1)
                 .animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed)

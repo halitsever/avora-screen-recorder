@@ -30,7 +30,7 @@ struct EditorView: View {
         }
         .background(Palette.background)
         .foregroundStyle(Palette.foreground)
-        .tint(Palette.tint)
+        .tint(Palette.accent)
         .preferredColorScheme(.dark)
         .onChange(of: model.selection) { _, selection in
             if selection != nil { tab = .edit }
@@ -45,13 +45,12 @@ struct EditorView: View {
 
     private var toolbar: some View {
         HStack(spacing: 10) {
-            ControlGroup {
+            HStack(spacing: 2) {
                 Button { model.undo() } label: { Image(systemName: "arrow.uturn.backward") }
                     .disabled(!model.canUndo).help("Undo (⌘Z)")
                 Button { model.redo() } label: { Image(systemName: "arrow.uturn.forward") }
                     .disabled(!model.canRedo).help("Redo (⇧⌘Z)")
             }
-            .fixedSize()
             Divider().frame(height: 18)
             Button { model.splitAtPlayhead() } label: { Label("Split", systemImage: "scissors") }
                 .help("Split the clip at the playhead (S)")
@@ -67,6 +66,7 @@ struct EditorView: View {
                 } label: {
                     Label("Auto Blur", systemImage: "eye.slash")
                 }
+                .menuStyle(.button)
                 .fixedSize()
                 .help("Find email addresses, phone and card numbers, IBANs, keys or faces on screen and blur them")
             }
@@ -103,14 +103,15 @@ struct EditorView: View {
                     } label: {
                         Image(systemName: "ellipsis")
                     }
-                    .menuStyle(.borderlessButton)
+                    .menuStyle(.button)
                     .menuIndicator(.hidden)
                     .fixedSize()
                     .help("More ways to export")
                 }
             }
         }
-        .padding(.horizontal, 16)
+        .buttonStyle(QuietButtonStyle())
+        .padding(.horizontal, 12)
         .frame(height: 48)
     }
 
@@ -140,7 +141,7 @@ struct EditorView: View {
                     .background(Lane.zooms.color.opacity(0.22), in: Capsule())
             }
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(QuietButtonStyle())
     }
 }
 

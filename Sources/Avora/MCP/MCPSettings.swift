@@ -17,35 +17,34 @@ enum MCPSetup {
     static func isTemporary(_ executable: String) -> Bool { executable.contains("/AppTranslocation/") }
 }
 
-/// The MCP tab of the settings window.
+/// The MCP part of the settings window, shown in its form.
 struct MCPSettings: View {
     @ObservedObject var preferences: Preferences
     private let executable = Bundle.main.executablePath ?? CommandLine.arguments[0]
 
-    var body: some View {
-        Form {
-            Section("Model Context Protocol") {
-                Toggle("Let AI assistants use Avora", isOn: $preferences.allowsAssistants)
-                Text("Assistants such as Claude, Cursor and VS Code can then record this Mac's screen, read transcripts and export videos. Any app you run can connect while this is on. The menu bar always shows when Avora is recording.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            if preferences.allowsAssistants {
-                Section("Connect an Assistant") {
-                    if MCPSetup.isTemporary(executable) {
-                        Label("Move Avora to Applications and open it again first. macOS is running it from a temporary place.", systemImage: "exclamationmark.triangle")
-                    } else {
-                        SetupRow(title: "Claude Code", note: "Run this in Terminal.", text: MCPSetup.claudeCode(executable: executable))
-                        SetupRow(title: "Claude Desktop, Cursor and others", note: "Add this to the app's MCP configuration file.", text: MCPSetup.json(executable: executable))
-                    }
+    @ViewBuilder var body: some View {
+        Section("Model Context Protocol") {
+            Toggle("Let AI assistants use Avora", isOn: $preferences.allowsAssistants)
+            Text("Claude, Cursor and others can record this Mac's screen, read transcripts and export videos. While this is on, any app you run can connect. The menu bar always shows when Avora is recording.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        if preferences.allowsAssistants {
+            Section("Connect an Assistant") {
+                if MCPSetup.isTemporary(executable) {
+                    Label("Move Avora to Applications and open it again first. macOS is running it from a temporary place.", systemImage: "exclamationmark.triangle")
+                } else {
+                    SetupRow(title: "Claude Code", note: "Run this in Terminal.", text: MCPSetup.claudeCode(executable: executable))
+                    SetupRow(title: "Claude Desktop, Cursor and others", note: "Add this to the app's MCP configuration file.", text: MCPSetup.json(executable: executable))
                 }
-                Section("What Assistants Can Do") {
+            }
+            Section {
+                DisclosureGroup("What assistants can do") {
                     ForEach(MCPTool.all, id: \.name) { tool in
                         LabeledContent(tool.title) { Text(tool.name).font(.system(.caption, design: .monospaced)) }
                     }
                 }
             }
         }
-        .formStyle(.grouped)
     }
 }
 

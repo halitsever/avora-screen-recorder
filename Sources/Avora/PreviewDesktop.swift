@@ -7,7 +7,7 @@ struct PreviewDesktop: View {
         GeometryReader { proxy in
             let u = proxy.size.width / 100
             ZStack(alignment: .topLeading) {
-                LinearGradient(colors: [Color(rgb: 0x163E52), Color(rgb: 0x3C7F86), Color(rgb: 0xE2B587)],
+                LinearGradient(colors: [Color(rgb: 0x101A3A), Color(rgb: 0x34508F), Color(rgb: 0xA99BE0)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
                 RadialGradient(colors: [.white.opacity(0.22), .clear], center: .init(x: 0.85, y: 0.1),
                                startRadius: 0, endRadius: 45 * u)
@@ -85,7 +85,7 @@ private struct BrowserWindow: View {
                 VStack(alignment: .leading, spacing: 1.3 * u) {
                     ForEach(["Introduction", "Install", "Recording", "Editing", "Export"], id: \.self) { item in
                         Text(item).font(.system(size: 1.4 * u, weight: item == "Recording" ? .semibold : .regular))
-                            .foregroundStyle(item == "Recording" ? Color(rgb: 0xE07A3F) : Color(white: 0.4))
+                            .foregroundStyle(item == "Recording" ? Color(rgb: 0x3B6FE0) : Color(white: 0.4))
                     }
                 }
                 .frame(width: 11 * u, alignment: .leading)
@@ -93,7 +93,7 @@ private struct BrowserWindow: View {
                     Text("Recording your screen").font(.system(size: 2.9 * u, weight: .bold)).foregroundStyle(Color(white: 0.12))
                     TextLines(u: u, widths: [0.95, 0.88, 0.6], color: Color(white: 0.82))
                     HStack(spacing: 1.4 * u) {
-                        ForEach([[0xF2A65A, 0xE0685A], [0x6A8DFF, 0x9B6BFF], [0x4CC6A0, 0x2E8FB8]] as [[UInt32]], id: \.self) { colors in
+                        ForEach([[0xF58FB6, 0xD9558F], [0x6A8DFF, 0x9B6BFF], [0x4CC6A0, 0x2E8FB8]] as [[UInt32]], id: \.self) { colors in
                             RoundedRectangle(cornerRadius: 0.9 * u)
                                 .fill(LinearGradient(colors: colors.map { Color(rgb: $0) }, startPoint: .topLeading, endPoint: .bottomTrailing))
                                 .frame(height: 10 * u)
