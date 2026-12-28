@@ -20,6 +20,7 @@ final class Preferences: ObservableObject {
     static let presetsKey = "stylePresets"
     static let cameraKey = "camera"
     static let cameraPreviewKey = "showsCameraPreview"
+    static let assistantsKey = "allowsAssistants"
 
     enum AfterRecording: String, CaseIterable {
         case reveal, copy, revealAndCopy
@@ -56,6 +57,11 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(opensEditorAfterRecording, forKey: Self.opensEditorKey) }
     }
 
+    /// Whether AI assistants may use Avora over MCP.
+    @Published var allowsAssistants: Bool {
+        didSet { defaults.set(allowsAssistants, forKey: Self.assistantsKey) }
+    }
+
     @Published private(set) var presets: [StylePreset] {
         didSet { defaults.set(try? JSONEncoder().encode(presets), forKey: Self.presetsKey) }
     }
@@ -84,6 +90,7 @@ final class Preferences: ObservableObject {
         showsCameraPreview = defaults.object(forKey: Self.cameraPreviewKey) as? Bool ?? true
         captureMode = defaults.string(forKey: Self.captureModeKey).flatMap(CaptureMode.init(rawValue:)) ?? .screen
         opensEditorAfterRecording = defaults.object(forKey: Self.opensEditorKey) as? Bool ?? true
+        allowsAssistants = defaults.bool(forKey: Self.assistantsKey)
         afterRecording = defaults.string(forKey: Self.afterRecordingKey).flatMap(AfterRecording.init(rawValue:)) ?? .reveal
         presets = defaults.data(forKey: Self.presetsKey).flatMap { try? JSONDecoder().decode([StylePreset].self, from: $0) } ?? []
     }

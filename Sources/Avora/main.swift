@@ -6,6 +6,10 @@ if arguments.first == "render" {
     RenderCommand.run(Array(arguments.dropFirst()))
 }
 
+if arguments.first == "mcp" {
+    MCPCommand.run()
+}
+
 MainActor.assumeIsolated {
     let app = NSApplication.shared
     let delegate = AppDelegate()

@@ -13,6 +13,8 @@ Open-source macOS screen recorder (Swift, ScreenCaptureKit, SwiftUI) with automa
 
 - Zoom logic lives in the `ZoomEngine` target with no UI code, which is what lets `swift test` cover it. Keep UI code in `Sources/Avora`.
 - `.build/release/Avora render "<recording folder>" out.mp4` re-renders a raw recording from `~/Library/Application Support/Avora/Recordings` without the UI (`Sources/Avora/RenderCommand.swift`). Use it to check renderer changes.
+- `Avora mcp` (`Sources/Avora/MCP`) speaks MCP over stdio and hands tool calls to the running app over a socket in Application Support, because macOS gives Screen Recording permission to the app and not to an assistant's child process. Tools are listed in `MCPTool.swift` and run in `MCPActions.swift`.
+- Without Xcode, `swift test` needs `-F` and `-rpath` flags for the Testing framework in the Command Line Tools.
 - Publishing a GitHub release triggers `.github/workflows/release.yml`, which fails unless `CFBundleShortVersionString` in `Resources/Info.plist` equals the tag without the `v`. The in-app updater installs the `Avora.zip` that workflow uploads.
 - `CHANGELOG.md` gets an entry per release.
 - Tests skip pushes that only touch `docs/**`, `**.md` or the root `package.json` and lockfile.

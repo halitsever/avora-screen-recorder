@@ -82,6 +82,9 @@ struct SettingsView: View {
             }
             .formStyle(.grouped)
             .tabItem { Label("Export", systemImage: "square.and.arrow.up") }
+
+            MCPSettings(preferences: preferences)
+                .tabItem { Label("MCP", systemImage: "network") }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasConnectedNotification)) { _ in
             microphones = MicrophoneRecorder.devices

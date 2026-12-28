@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-12-28
+
+- Avora has an MCP server, so assistants such as Claude, Cursor and VS Code can start, pause and stop recordings, list them, read what was said, export them in any shape or format and open them in the editor. It is off until you turn on **Let AI assistants use Avora** in the new **MCP** tab of **Settings…**, which also has the setup to copy.
+- `Avora mcp` is the command assistants start. It opens Avora in the background when needed, and recording keeps using Avora's own Screen Recording permission.
+
 ## 0.4.2 - 2026-11-16
 
 - An update waits if a recording starts while it downloads, instead of quitting in the middle of it.

@@ -87,6 +87,12 @@ final class WindowTracker: @unchecked Sendable {
         timer = nil
     }
 
+    /// The process a window belongs to.
+    static func owner(of windowID: CGWindowID) -> pid_t? {
+        let info = CGWindowListCopyWindowInfo(.optionIncludingWindow, windowID) as? [[String: Any]]
+        return info?.first?[kCGWindowOwnerPID as String] as? pid_t
+    }
+
     /// nil once the window is gone; the last known frame is kept then.
     static func frame(of windowID: CGWindowID) -> CGRect? {
         let info = CGWindowListCopyWindowInfo(.optionIncludingWindow, windowID) as? [[String: Any]]
