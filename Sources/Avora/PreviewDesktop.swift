@@ -21,8 +21,6 @@ struct PreviewDesktop: View {
                 Dock(u: u)
                     .frame(width: proxy.size.width)
                     .offset(y: proxy.size.height - 8.4 * u)
-                Pointer(u: u)
-                    .offset(x: 69.5 * u, y: 34.6 * u)
             }
         }
     }
@@ -215,8 +213,8 @@ private struct Dock: View {
     }
 }
 
-/// Avora's cursor in the middle of a click, drawn like the arrow in its videos.
-private struct Pointer: View {
+/// Avora's cursor, drawn like the arrow in its videos.
+struct PreviewPointer: View {
     let u: CGFloat
 
     var body: some View {
@@ -228,9 +226,6 @@ private struct Pointer: View {
         }
         .applying(CGAffineTransform(scaleX: scale, y: scale))
         ZStack(alignment: .topLeading) {
-            Circle().strokeBorder(.white.opacity(0.85), lineWidth: 0.35 * u)
-                .frame(width: 4.4 * u, height: 4.4 * u)
-                .offset(x: -2.2 * u, y: -2.2 * u)
             arrow.fill(.black)
             arrow.stroke(.white, style: StrokeStyle(lineWidth: 2.2 * scale, lineJoin: .round))
         }

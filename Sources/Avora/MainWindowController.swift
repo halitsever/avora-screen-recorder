@@ -9,6 +9,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
     private let preferences: Preferences
     private let openVideos: () -> Void
     private let openSettings: () -> Void
+    private let opening = WindowOpening()
     private var window: NSWindow?
 
     init(controller: RecordingController, preferences: Preferences, openVideos: @escaping () -> Void, openSettings: @escaping () -> Void) {
@@ -21,6 +22,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
     func show() {
         let window = window ?? makeWindow()
         self.window = window
+        if !window.isVisible { opening.count += 1 }
         NSApp.setActivationPolicy(.regular)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -32,7 +34,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
 
     private func makeWindow() -> NSWindow {
         let window = NSWindow(
-            contentRect: CGRect(x: 0, y: 0, width: 640, height: 640),
+            contentRect: CGRect(x: 0, y: 0, width: MainView.width, height: 460),
             styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -47,7 +49,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
         // The titlebar height differs between macOS releases, so measure it instead of assuming.
         let titlebarHeight = window.frame.height - window.contentLayoutRect.height
         let content = NSHostingView(rootView: MainView(
-            controller: controller, preferences: preferences, openVideos: openVideos, openSettings: openSettings,
+            controller: controller, preferences: preferences, opening: opening, openVideos: openVideos, openSettings: openSettings,
             titlebarHeight: titlebarHeight
         ))
         // MainView reserves the titlebar space itself; a safe area here would add it a second time.
