@@ -7,8 +7,8 @@ faq:
     a: Yes. Turn on Record system audio in Settings. Avora captures it with ScreenCaptureKit, so no virtual driver such as BlackHole is needed.
   - q: Which macOS version does Avora need?
     a: macOS 14 or later. Building it yourself needs Xcode 16 or later.
-  - q: Why does macOS warn me when I open Avora?
-    a: Avora is signed ad hoc and not notarized yet. Open it the first time with right-click, Open. After that it opens normally.
+  - q: Does macOS warn me when I open Avora?
+    a: Only with the usual question about an app downloaded from the internet, the first time. Avora is signed with a Developer ID and notarized by Apple.
   - q: Which permissions does it ask for?
     a: Screen Recording on the first recording. The microphone, camera, captions and keyboard shortcuts each ask the first time you turn them on.
   - q: Is Avora really free?
@@ -110,7 +110,7 @@ Built-in tools per Apple's macOS 27 documentation, OBS per its [knowledge base](
 
 ## Three steps to your first recording.
 
-1. [Download `Avora.zip`](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications. Open it the first time with right-click, **Open**.
+1. [Download `Avora.zip`](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications.
 2. In **Settings…**, choose your microphone and turn on **Record system audio**.
 3. Press ⌃⌥⌘R, record, and press it again to stop. Allow Screen Recording when macOS asks.
 
@@ -128,9 +128,9 @@ Yes. Turn on **Record system audio** in **Settings…**. Avora captures it with 
 
 macOS 14 or later. Building it yourself needs Xcode 16 or later.
 
-### Why does macOS warn me when I open Avora?
+### Does macOS warn me when I open Avora?
 
-Avora is signed ad hoc and not notarized yet. Open it the first time with right-click, **Open**. After that it opens normally.
+Only with the usual question about an app downloaded from the internet, the first time. Avora is signed with a Developer ID and notarized by Apple.
 
 ### Which permissions does it ask for?
 

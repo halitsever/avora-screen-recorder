@@ -37,7 +37,7 @@ Open-source screen recorder for Mac with automatic click-to-zoom, a smooth curso
 <img src="https://halitsever-api.vercel.app/api/installation"/>
 </p>
 
-Avora needs macOS 14 or later. Download `Avora.zip` from the [latest release](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications. The app isn't notarized yet, so right-click it and choose **Open** the first time. Avora looks for a new release once a day and shows **Update to Avora…** in the menu when there is one; **Check for Updates…** looks right away. Updates install with one click, then macOS asks for Screen Recording permission again.
+Avora needs macOS 14 or later. Download `Avora.zip` from the [latest release](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications. Releases are signed with a Developer ID and notarized by Apple. Avora looks for a new release once a day and shows **Update to Avora…** in the menu when there is one; **Check for Updates…** looks right away. Updates install with one click. Updating from 0.6.0 or earlier asks for Screen Recording permission one last time.
 
 To build it yourself you also need Xcode 16 or later:
 

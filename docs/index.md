@@ -84,13 +84,15 @@ Videos have no backdrop by default: the recording fills the frame with no paddin
 
 <DocSection id="install" kicker="Install">
 
-## Download it, or build it.
+## Download it and open it.
 
-Avora needs macOS 14 or later. Download `Avora.zip` from the [latest release](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications. The app is signed ad hoc, so open it the first time with right-click, **Open**. Avora checks for a new release once a day, and **Check for Updates…** in the menu installs it and restarts.
+Avora needs macOS 14 or later. Download `Avora.zip` from the [latest release](https://github.com/halitsever/avora-screen-recorder/releases/latest), unzip it and move Avora to Applications. Releases are signed with a Developer ID and notarized by Apple, so there is nothing to type or switch off first. Avora checks for a new release once a day, and **Check for Updates…** in the menu installs it and restarts.
 
-To build it yourself you need Xcode 16 or later. Run the tests with `swift test`.
+<div class="ctas"><a class="btn primary" href="https://github.com/halitsever/avora-screen-recorder/releases/latest">Download Avora</a></div>
 
 Coming from Screen Studio? Here is [how Avora compares](./screen-studio-alternative), including what it can't do yet.
+
+The commands below are only for building Avora from source, which needs Xcode 16 or later. Run the tests with `swift test`.
 
 <CardGrid>
 <TypedTerminal :lines="[['$ ', 'git clone https://github.com/halitsever/avora-screen-recorder'], ['$ ', 'cd avora-screen-recorder'], ['$ ', './scripts/build-app.sh'], ['', '# build/Avora.app is ready'], ['$ ', 'open build/Avora.app']]" />
@@ -127,9 +129,9 @@ The zoom logic lives in `Sources/ZoomEngine` with no UI code, and `swift test` c
 
 <CardGrid>
 <FileTree :rows="[['Sources/', ''], ['ZoomEngine/', 'zoom windows, focus regions, framing, springs, motion trails, timeline edits, the per-frame director', true], ['Avora/', 'menu bar app, windows, editor, capture, camera, audio, captions, renderer, exporter', true], ['Resources/', 'Info.plist, app icon, menu bar icon, logo, Sora font'], ['Tests/', 'the engine, backgrounds and preferences']]" />
-<InfoCard title="Not done yet">
+<InfoCard title="Signed and notarized">
 
-- Downloads signed with a Developer ID and notarized; they are signed ad hoc for now
+GitHub Actions builds each release from its tag, signs it with a Developer ID and has Apple notarize it. The signature stays the same between releases, so macOS keeps the Screen Recording permission when Avora updates.
 
 </InfoCard>
 </CardGrid>
