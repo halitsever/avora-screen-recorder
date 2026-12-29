@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 - 2026-12-29
+
+- Avora's icon and logo are red, like the rest of the app since 0.6.0. The leaf stays.
+
 ## 0.6.1 - 2026-12-29
 
 - Avora is signed with a Developer ID and notarized by Apple, so it opens with a double-click like any other app.
