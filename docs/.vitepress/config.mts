@@ -86,7 +86,7 @@ export default defineConfigWithTheme<AvoraTheme>({
     ['script', { defer: '', src: 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}' }],
     // Browsers keep a favicon by its address; raise the number when the drawing changes.
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg?v=2` }],
-    ['meta', { name: 'theme-color', content: '#0B0C10' }],
+    ['meta', { name: 'theme-color', content: '#111113' }],
     // Link previews need absolute image URLs.
     ['meta', { property: 'og:image', content: `${url}social.png` }],
     ['meta', { property: 'og:image:width', content: '1280' }],
@@ -95,7 +95,7 @@ export default defineConfigWithTheme<AvoraTheme>({
     ['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Sora:wght@600&display=swap' }],
   ],
   /** Canonical and Open Graph tags differ per page, so they are built here instead of in `head`. */
   transformHead({ pageData, title, description }) {
@@ -125,11 +125,9 @@ export default defineConfigWithTheme<AvoraTheme>({
   themeConfig: {
     nav: [
       { text: 'MCP', link: '#mcp' },
-      { text: 'Using', link: '#using' },
-      { text: 'Auto zoom', link: '#zoom' },
-      { text: 'Backgrounds', link: '#backgrounds' },
+      { text: 'Features', link: '#using' },
       { text: 'Install', link: '#install' },
-      { text: 'vs Screen Studio', link: '/screen-studio-alternative' },
+      { text: 'Guide', link: '/guide' },
       { text: 'Blog', link: '/blog/' },
     ],
     repo,

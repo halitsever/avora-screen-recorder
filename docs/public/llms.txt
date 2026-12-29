@@ -7,11 +7,11 @@ Download Avora.zip from https://github.com/halitsever/avora-screen-recorder/rele
 ## Docs
 
 - [MCP server](https://projects.halit.org/avora-screen-recorder/#mcp): letting Claude, Cursor and other assistants record the screen, export videos and read transcripts
-- [Using Avora](https://projects.halit.org/avora-screen-recorder/#using): recording the screen, a window or an area, sound, camera, captions, keyboard badges and the editor
+- [Guide](https://projects.halit.org/avora-screen-recorder/guide): every setting and feature, recording the screen, a window or an area, sound, camera, captions, keyboard badges and the editor
 - [Automatic zoom](https://projects.halit.org/avora-screen-recorder/#zoom): how clicks become zooms and how the camera follows your work
 - [Backgrounds](https://projects.halit.org/avora-screen-recorder/#backgrounds): no backdrop by default, gradients, colors, pictures and wallpaper
-- [Install](https://projects.halit.org/avora-screen-recorder/#install): download, updates, building from source and re-rendering a recording from the command line
-- [Under the hood](https://projects.halit.org/avora-screen-recorder/#hood): export settings, presets and the source layout
+- [Install](https://projects.halit.org/avora-screen-recorder/#install): download and updates
+- [Build from source](https://projects.halit.org/avora-screen-recorder/guide#build): building Avora, the source layout and re-rendering a recording from the command line
 - [Screen Studio alternative](https://projects.halit.org/avora-screen-recorder/screen-studio-alternative): how Avora compares with Screen Studio, what they share and what Avora lacks
 - [Mac screen recorder with audio](https://projects.halit.org/avora-screen-recorder/mac-screen-recorder-with-audio/): recording the microphone and system audio without BlackHole, features and a comparison with the built-in recorder, OBS and Screen Studio
 - [Blog](https://projects.halit.org/avora-screen-recorder/blog/): guides to starting and stopping screen recordings on Mac, recording system audio and voice, where recordings are saved, OBS alternatives, GIF export, how auto zoom works, QuickTime screen recording, converting MOV to MP4, editing a recording, blurring faces and private details, adding captions and what an .srt file is

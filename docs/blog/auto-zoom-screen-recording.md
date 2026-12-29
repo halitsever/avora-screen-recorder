@@ -46,7 +46,7 @@ The automatic zooms are a starting point. In the editor (**Edit Last Recordingâ€
 
 ## Try it
 
-The [interactive explainer on the home page](/#zoom) scrubs through a recording step by step. The zoom logic lives in `Sources/ZoomEngine` with no UI code, so `swift test` covers it, and you can read it on [GitHub](https://github.com/halitsever/avora-screen-recorder/tree/main/Sources/ZoomEngine). [Download Avora](https://github.com/halitsever/avora-screen-recorder/releases/latest); it needs macOS 14 or later.
+The demo on the [home page](/) records a few clicks and plays the zoomed video. The zoom logic lives in `Sources/ZoomEngine` with no UI code, so `swift test` covers it, and you can read it on [GitHub](https://github.com/halitsever/avora-screen-recorder/tree/main/Sources/ZoomEngine). [Download Avora](https://github.com/halitsever/avora-screen-recorder/releases/latest); it needs macOS 14 or later.
 
 ## FAQ
 

@@ -5,7 +5,7 @@ import { presets, selectedBackground } from '../backgrounds'
 
 <template>
   <div class="bgs">
-    <AvoraStage mode="still" :time="6.9" />
+    <AvoraStage :time="6.9" />
     <div class="swatches" role="radiogroup" aria-label="Background">
       <button
         v-for="p in presets"
@@ -18,7 +18,6 @@ import { presets, selectedBackground } from '../backgrounds'
       >
         <i :style="{ background: p.css }" />
         <b>{{ p.name }}</b>
-        <code>{{ p.id }}{{ p.id === 'iris' ? ' · default' : '' }}</code>
       </button>
     </div>
   </div>

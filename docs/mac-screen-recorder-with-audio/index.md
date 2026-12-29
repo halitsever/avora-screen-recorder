@@ -15,7 +15,7 @@ faq:
     a: Yes. It is open source under the MIT license, with no account, watermark or time limit.
 ---
 
-<DocSection id="top" kicker="Mac screen recorder with audio">
+<DocSection id="top">
 
 # A Mac screen recorder with audio: your screen, your voice and your Mac's sound.
 
@@ -27,7 +27,7 @@ Avora is free, open source screen and audio recording software for Mac. It recor
 
 </DocSection>
 
-<DocSection id="audio" kicker="Sound">
+<DocSection id="audio">
 
 ## Voice and system audio, no BlackHole.
 
@@ -48,7 +48,7 @@ Turn on **Record system audio** to capture app sounds, music or a call. It is re
 
 </DocSection>
 
-<DocSection id="features" kicker="What else it records">
+<DocSection id="features">
 
 ## A finished video, not raw footage.
 
@@ -87,7 +87,7 @@ MP4 (H.264 or HEVC), ProRes 422 HQ or GIF, up to 4K, in the recording's own shap
 
 </DocSection>
 
-<DocSection id="compare" kicker="Compared">
+<DocSection id="compare">
 
 ## Avora and the other ways to record.
 
@@ -106,7 +106,7 @@ Built-in tools per Apple's macOS 27 documentation, OBS per its [knowledge base](
 
 </DocSection>
 
-<DocSection id="start" kicker="Get started">
+<DocSection id="start">
 
 ## Three steps to your first recording.
 
@@ -116,7 +116,7 @@ Built-in tools per Apple's macOS 27 documentation, OBS per its [knowledge base](
 
 </DocSection>
 
-<DocSection id="faq" kicker="FAQ">
+<DocSection id="faq">
 
 ## Questions.
 

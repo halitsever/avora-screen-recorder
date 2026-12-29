@@ -7,7 +7,7 @@ export interface Point { x: number; y: number }
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Region { t0: number; t1: number; x0: number; x1: number; y0: number; y1: number; cx: number; cy: number }
 export interface Segment { start: number; end: number; regions: Region[] }
-export interface Frame extends Rect { cursor: Point; region: Region | null }
+export interface Frame extends Rect { cursor: Point }
 interface Spring { mass: number; stiffness: number; damping: number }
 
 export const SOURCE = { width: 1280, height: 800 }
@@ -31,8 +31,6 @@ const path: [number, number, number][] = [
 
 /** Select Today in the sidebar, tick a task, then open Share near the top edge. */
 export const CLICK_TIMES = [1.3, 3.0, 8.6]
-/** Where each chapter of the walkthrough starts on the recording. */
-export const CHAPTER_STARTS = [0, 1.0, 2.6, 5.5, 8.3]
 
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 const smooth = (s: number) => s * s * (3 - 2 * s)
@@ -46,9 +44,9 @@ export function cursorAt(t: number): Point {
   return { x: x0 + (x1 - x0) * s, y: y0 + (y1 - y0) * s }
 }
 
-export const clicks = CLICK_TIMES.map(t => ({ t, ...cursorAt(t) }))
+const clicks = CLICK_TIMES.map(t => ({ t, ...cursorAt(t) }))
 
-export const segments: Segment[] = (() => {
+const segments: Segment[] = (() => {
   const out: Segment[] = []
   for (const click of clicks) {
     if (click.t > DURATION - config.ignoreClicksInLast) continue
@@ -86,7 +84,7 @@ function regionsIn(segment: Segment): Region[] {
   return regions
 }
 
-export function regionAt(t: number): Region | null {
+function regionAt(t: number): Region | null {
   const segment = segments.find(s => t >= s.start && t <= s.end)
   if (!segment) return null
   return segment.regions.find(r => t >= r.t0 && t < r.t1) ?? segment.regions[segment.regions.length - 1]
@@ -124,7 +122,7 @@ export function frames(): Frame[] {
   const out: Frame[] = []
   let ms = 0
   for (let i = 0; i <= DURATION * FPS; i++) {
-    out.push({ ...rect, cursor: { ...cursor }, region: regionAt(i / FPS) })
+    out.push({ ...rect, cursor: { ...cursor } })
     for (const end = Math.round(((i + 1) * 1000) / FPS); ms < end; ms++) {
       const goal = targetAt(ms / 1000), raw = cursorAt(ms / 1000)
       for (const k of ['x', 'y', 'w', 'h'] as const) {
