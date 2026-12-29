@@ -33,7 +33,7 @@ const rows = [
         <div class="si">Upcoming</div>
         <div class="si">Someday</div>
         <div class="sh">PROJECTS</div>
-        <div class="si"><i class="pd" style="background: #f26b1d" />Avora launch</div>
+        <div class="si"><i class="pd" style="background: #dc2626" />Avora launch</div>
         <div class="si"><i class="pd" style="background: #4facfe" />Website</div>
         <div class="si"><i class="pd" style="background: #43e97b" />Talks</div>
       </div>
@@ -50,7 +50,7 @@ const rows = [
         </div>
         <div class="pop" :class="{ on: sharing }">
           <h4>Share “Today”</h4>
-          <div class="av"><i style="background: #f26b1d" /><i style="background: #667eea" /><i style="background: #43e97b" /></div>
+          <div class="av"><i style="background: #dc2626" /><i style="background: #667eea" /><i style="background: #43e97b" /></div>
           <div class="lk">tasks.app/s/today-31-oct</div>
           <div class="cp">Copy link</div>
         </div>
