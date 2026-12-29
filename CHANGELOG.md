@@ -1,9 +1,16 @@
 # Changelog
 
-## 0.5.0 - 2026-12-28
+## 0.6.0 - 2026-12-29
+
+- Avora's window is about a third narrower and its preview is live: it plays a short zoom when the window opens, and clicking anywhere in it zooms in on that spot. Pointing at a backdrop tries it on, and the microphone, the Mac's sound and the camera can be switched right in the window.
+- Settings have a sidebar with seven short parts instead of four long tabs. **Look**, **Cursor & Zoom** and **Camera** show their changes in a live preview.
+- Recording red replaces orange in every window and the editor. The orange backdrops are still there, at the end of the list, and **Iris** is the gradient Avora starts with.
+
+## 0.5.0 - 2026-12-29
 
 - Avora has an MCP server, so assistants such as Claude, Cursor and VS Code can start, pause and stop recordings, list them, read what was said, export them in any shape or format and open them in the editor. It is off until you turn on **Let AI assistants use Avora** in the new **MCP** tab of **Settings…**, which also has the setup to copy.
 - `Avora mcp` is the command assistants start. It opens Avora in the background when needed, and recording keeps using Avora's own Screen Recording permission.
+- Blurring private info and faces no longer risks getting stuck on Macs with few cores.
 
 ## 0.4.2 - 2026-11-16
 

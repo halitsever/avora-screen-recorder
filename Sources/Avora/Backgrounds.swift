@@ -50,12 +50,10 @@ struct BackgroundPreset: Identifiable, Equatable {
     static let noneID = "none"
     static let defaultID = noneID
     /// The gradient picked when switching the backdrop type back to Gradient.
-    static let gradientID = "avora"
+    static let gradientID = "iris"
 
     static let all: [BackgroundPreset] = [
         BackgroundPreset(id: noneID, name: "None", fill: .none),
-        BackgroundPreset(id: "avora", name: "Avora", fill: .linear(from: RGB(0xF26B1D), to: RGB(0xFFD3A1))),
-        BackgroundPreset(id: "ember", name: "Ember", fill: .linear(from: RGB(0x2A1A12), to: RGB(0xF26B1D))),
         BackgroundPreset(id: "grove", name: "Grove", fill: .linear(from: RGB(0x2F6B3A), to: RGB(0x121318))),
         BackgroundPreset(id: "studio", name: "Studio", fill: .radial(
             center: CGPoint(x: 0.5, y: 0.3), radius: 0.4, inner: RGB(0x2C2C33), outer: RGB(0x15151A))),
@@ -72,6 +70,8 @@ struct BackgroundPreset: Identifiable, Equatable {
         BackgroundPreset(id: "mint", name: "Mint", fill: .linear(from: RGB(0x43E97B), to: RGB(0x38F9D7))),
         BackgroundPreset(id: "sunset", name: "Sunset", fill: .linear(from: RGB(0xFF8A00), to: RGB(0xE52E71))),
         BackgroundPreset(id: "indigo", name: "Indigo", fill: .linear(from: RGB(0x0EA5E9), to: RGB(0x7C3AED))),
+        BackgroundPreset(id: "avora", name: "Avora", fill: .linear(from: RGB(0xF26B1D), to: RGB(0xFFD3A1))),
+        BackgroundPreset(id: "ember", name: "Ember", fill: .linear(from: RGB(0x2A1A12), to: RGB(0xF26B1D))),
     ]
 
     /// Presets by id, plus `color:RRGGBB`, `image:<path>` and `wallpaper`. Anything unknown
