@@ -140,7 +140,7 @@ enum SensitiveScanner {
             if let previous, zip(previous.thumbnail, thumbnail).allSatisfy({ abs(Int($0) - Int($1)) <= 8 }) {
                 found = previous.found
             } else {
-                found = try detect(target, in: image)
+                found = try await detect(target, in: image)
             }
             sightings += found.map { (requested.seconds, $0) }
             previous = (thumbnail, found)
@@ -149,8 +149,15 @@ enum SensitiveScanner {
         return masks(from: sightings, interval: target.interval, duration: duration, grow: target == .text ? 0.3 : 0.25)
     }
 
-    /// Areas as fractions of the frame with a top-left origin, like a mask's.
-    static func detect(_ target: Target, in image: CGImage) throws -> [CGRect] {
+    /// Areas as fractions of the frame with a top-left origin, like a mask's. Vision blocks until
+    /// it is done and needs Swift's few shared threads itself, so it must not wait on one of them.
+    static func detect(_ target: Target, in image: CGImage) async throws -> [CGRect] {
+        try await withCheckedThrowingContinuation { done in
+            DispatchQueue.global(qos: .userInitiated).async { done.resume(with: Result { try read(target, in: image) }) }
+        }
+    }
+
+    private static func read(_ target: Target, in image: CGImage) throws -> [CGRect] {
         let handler = VNImageRequestHandler(cgImage: image)
         let boxes: [CGRect]
         switch target {
