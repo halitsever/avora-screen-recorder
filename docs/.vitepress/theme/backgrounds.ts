@@ -22,7 +22,7 @@ export const presets: Preset[] = [
   { id: 'ember', name: 'Ember', css: 'linear-gradient(to bottom right, #2A1A12, #F26B1D)' },
 ]
 
-/** Shared by every stage, the swatches and the menu bar demo, like the app's one preference. */
-export const selectedBackground = ref('iris')
+/** Shared by every stage, and the swatches, like the app's one preference. */
+export const selectedBackground = ref('studio')
 
 export const presetCSS = (id: string) => (presets.find(p => p.id === id) ?? presets[0]).css

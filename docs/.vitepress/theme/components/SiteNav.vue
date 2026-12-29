@@ -33,9 +33,11 @@ onBeforeUnmount(() => removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <nav class="nav" aria-label="Sections">
-    <a class="brand" :href="onHome ? '#top' : withBase('/')"><img :src="mark" alt="" width="20" height="20" />avora</a>
-    <a v-for="(item, i) in theme.nav" :key="item.link" class="l" :class="{ on: (onHome && i === active) || isCurrentPage(item.link) }" :aria-current="isCurrentPage(item.link) ? 'page' : undefined" :href="href(item.link)">{{ item.text }}</a>
-    <a class="gh" :href="theme.repo">GitHub ↗</a>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" :href="onHome ? '#top' : withBase('/')"><img :src="mark" alt="" width="20" height="20" />avora</a>
+      <a v-for="(item, i) in theme.nav" :key="item.link" class="l" :class="{ on: (onHome && i === active) || isCurrentPage(item.link), keep: item.link === '/guide' }" :aria-current="isCurrentPage(item.link) ? 'page' : undefined" :href="href(item.link)">{{ item.text }}</a>
+      <a class="l keep" :href="theme.repo">GitHub</a>
+    </div>
   </nav>
 </template>

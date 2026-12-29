@@ -111,14 +111,14 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="mcp" role="group" aria-label="Demo: an assistant is asked to record the screen, starts Avora, and hands back the finished video">
     <div class="mcp-chat">
-      <div class="mcp-bar"><b>Your assistant</b><span class="mcp-on">avora connected</span></div>
+      <div class="mcp-bar"><b>Your assistant</b><span>Avora connected</span></div>
       <div class="mcp-log">
         <p v-if="t >= SENT" class="me">{{ message }}</p>
-        <p v-if="t >= START" class="tool" :class="{ ok: t >= REC }"><i />start_recording</p>
+        <p v-if="t >= START" class="tool" :class="{ ok: t >= REC }">start_recording</p>
         <p v-if="t >= REC + 0.3" class="ai">Recording. Tell me when you’re done.</p>
         <p v-if="t >= DONE" class="me">Done.</p>
-        <p v-if="t >= STOP" class="tool" :class="{ ok: t >= SAVED }"><i />stop_recording</p>
-        <p v-if="scenario.args && t >= SAVED + 0.3" class="tool" :class="{ ok: t >= EXPORTED }"><i />export_video <span>{{ scenario.args }}</span></p>
+        <p v-if="t >= STOP" class="tool" :class="{ ok: t >= SAVED }">stop_recording</p>
+        <p v-if="scenario.args && t >= SAVED + 0.3" class="tool" :class="{ ok: t >= EXPORTED }">export_video <span>{{ scenario.args }}</span></p>
         <p v-if="answered" class="ai">{{ scenario.reply }}<span class="files"><span>.mp4</span><span v-if="scenario.second">{{ scenario.second }}</span></span></p>
       </div>
       <div class="mcp-chips">
@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
       </div>
       <form class="mcp-box" @submit.prevent="send">
         <input :value="typed" type="text" maxlength="120" autocomplete="off" aria-label="Ask the demo assistant for a recording" placeholder="Ask for a recording" @input="draft = ($event.target as HTMLInputElement).value" @focus="focused = true" @blur="focused = false" />
-        <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <button type="submit">Send</button>
       </form>
     </div>
     <div class="mcp-side">
@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
             <svg viewBox="0 0 18 24"><path d="M2 2 L2 19 L6.3 15.2 L9 21.3 L11.7 20.1 L9.1 14.3 L14.7 14.3 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" /></svg>
           </div>
         </div>
-        <AvoraStage mode="scrub" :time="playhead" />
+        <AvoraStage :time="playhead" />
       </div>
     </div>
   </div>

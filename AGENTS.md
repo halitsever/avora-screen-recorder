@@ -26,7 +26,8 @@ Open-source macOS screen recorder (Swift, ScreenCaptureKit, SwiftUI) with automa
 - The root `package.json` belongs to the VitePress site in `docs/`, not to the app.
 - `.github/workflows/deploy-docs.yml` deploys it to https://projects.halit.org/avora-screen-recorder/ on pushes to `main` that touch `docs/**`, `Resources/Brand/**`, `package.json` or `package-lock.json`.
 - `DOCS_URL` overrides the site URL for a custom domain; the base path follows from it. `docs/public/robots.txt` and `docs/public/llms.txt` hardcode the Pages URL, so update them with it.
-- The site is a single page. Sections are `#mcp`, `#using`, `#zoom`, `#backgrounds`, `#install` and `#hood`; the README feature links point at them.
+- The home page (`docs/index.md`) stays short, with the sections `#mcp`, `#using`, `#zoom`, `#backgrounds` and `#install`. Every detail goes in `docs/guide.md`. The README feature links point at both.
+- The site is flat: no gradients, glows or grain outside the backdrops Avora itself offers. Red is for the logo, the main button and a running recording.
 
 ## Conventions
 
