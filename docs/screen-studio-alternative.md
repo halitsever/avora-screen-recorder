@@ -71,9 +71,9 @@ Screen Studio lets you cut video by deleting words from the transcript and can r
 Screen Studio records an iPhone or iPad over USB, removes the background behind your camera, and can add background music or an AI voiceover. Avora has none of these.
 
 </InfoCard>
-<InfoCard title="Signed downloads">
+<InfoCard title="Older Macs">
 
-Avora is signed ad hoc and not notarized yet, so macOS asks you to open it with right-click, **Open** the first time. It also needs macOS 14, a version newer than Screen Studio asks for.
+Avora needs macOS 14 or later, a version newer than Screen Studio asks for.
 
 </InfoCard>
 </div>

@@ -278,6 +278,7 @@ div[class*='language-']:hover > button.copy, div[class*='language-'] > button.co
 /* standalone pages */
 .sec-body h1 { margin: 18px 0 26px; font-size: clamp(40px, 6.4vw, 88px); line-height: 0.98; white-space: normal; }
 .sec-body > .ctas { margin-top: 32px; }
+.sec-body > .ctas + p:not(.meta) { margin-top: 32px; }
 .sec-body > p:not(.kicker) + p { margin-top: 16px; }
 .nav .l { white-space: nowrap; }
 .sec-body table { display: block; overflow-x: auto; margin-top: 40px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
