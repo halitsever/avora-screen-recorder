@@ -54,6 +54,7 @@ final class MCPActions {
         case "get_status": return status()
         case "list_capture_targets": return try await targets()
         case "start_recording": return try await start(input)
+        case "show_pointer": return try await showPointer(input)
         case "pause_recording": return try setPaused(true)
         case "resume_recording": return try setPaused(false)
         case "stop_recording": return try await stop()
@@ -164,6 +165,19 @@ final class MCPActions {
         return ["state": "recording", "width": Int(target.pixelSize.width), "height": Int(target.pixelSize.height)]
     }
 
+    /// Answers once the pointer is there, so the assistant's own click comes right after it.
+    private func showPointer(_ input: [String: Any]) async throws -> [String: Any] {
+        guard let x = (input["x"] as? NSNumber)?.doubleValue, let y = (input["y"] as? NSNumber)?.doubleValue else { throw MCPError("show_pointer needs x and y.") }
+        guard case .recording(let timer) = controller.state else { throw MCPError("Nothing is being recorded.") }
+        guard !timer.isPaused else { throw MCPError("The recording is paused.") }
+        let clicks = input["click"] as? Bool ?? true
+        guard controller.showPointer(at: CGPoint(x: x, y: y), clicks: clicks) else {
+            throw MCPError("That point is outside the recording. list_capture_targets has the frames of displays and windows.")
+        }
+        try? await Task.sleep(for: .seconds(PointerTrack.glide))
+        return ["x": Self.rounded(x), "y": Self.rounded(y), "clicked": clicks]
+    }
+
     private func setPaused(_ paused: Bool) throws -> [String: Any] {
         guard case .recording(let timer) = controller.state else { throw MCPError("Nothing is being recorded.") }
         if timer.isPaused != paused { controller.togglePause() }
@@ -180,7 +194,13 @@ final class MCPActions {
             // Finder and the editor would cover what the assistant is doing.
             try await catchingErrors { saved = await controller.stop(quietly: true) }
             guard let saved else { throw MCPError("The recording was not saved.") }
-            return ["recording": saved.folder.id, "video": saved.video.path]
+            var answer: [String: Any] = ["recording": saved.folder.id, "video": saved.video.path]
+            if let log = try? JSONDecoder().decode(InputLog.self, from: Data(contentsOf: saved.folder.log)) {
+                let clicks = log.clicks.filter(\.isDown).count
+                answer["clicks"] = clicks
+                if clicks == 0 { answer["note"] = "No clicks were recorded, so the video has no zooms. If you clicked without moving the Mac's mouse, call show_pointer before each click next time." }
+            }
+            return answer
         }
     }
 

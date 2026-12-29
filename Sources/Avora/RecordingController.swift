@@ -175,6 +175,14 @@ final class RecordingController: ObservableObject {
         }
     }
 
+    /// Draws the pointer of an assistant that works without the real mouse. False when the point
+    /// is outside the recording.
+    func showPointer(at point: CGPoint, clicks: Bool) -> Bool {
+        guard let input = session?.input, input.frame.contains(point) else { return false }
+        input.show(at: point, clicks: clicks)
+        return true
+    }
+
     func togglePause() {
         guard case .recording(var timer) = state, let session else { return }
         if let pausedAt = timer.pausedAt {

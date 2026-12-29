@@ -15,10 +15,7 @@ final class InputRecorder {
     private var shapeTimer: Timer?
     private let shapes = CursorShapeTracker()
 
-    private var cursor: [CursorSample] = []
-    private var clicks: [ClickEvent] = []
-    private var lastTick: (time: Double, position: CGPoint, shape: Int?)?
-    private var buttonsDown = false
+    private var track = PointerTrack()
 
     static let sampleRate = 120.0
     static let shapeRate = 20.0
@@ -52,7 +49,7 @@ final class InputRecorder {
     /// Drops input from paused stretches, shifts times so 0 is the first video frame and writes
     /// cursor images into `cursorFolder`. `videoStart` and `videoEnd` are on the recording clock.
     func makeLog(clock: RecordingClock, videoStart: Double, videoEnd: Double, sourceSize: CGSize, cursorFolder: URL) throws -> InputLog {
-        let (cursor, clicks) = queue.sync { (self.cursor, self.clicks) }
+        let (cursor, clicks) = queue.sync { (track.cursor, track.clicks) }
         let duration = videoEnd - videoStart
         let time = { (host: Double) in clock.recordingTime(forHost: host).map { $0 - videoStart } }
         let keep = { (time: Double) in time >= -1 && time <= duration + 1 }
@@ -72,32 +69,27 @@ final class InputRecorder {
         )
     }
 
+    /// Draws the pointer gliding to a global point, for an assistant that does not move the real mouse.
+    func show(at point: CGPoint, clicks: Bool) {
+        queue.sync { track.show(at: point, clicks: clicks, time: HostClock.now()) }
+    }
+
+    /// What is recorded right now, in global points.
+    var frame: CGRect { window?.frame ?? displayBounds }
+
     private func tick() {
-        let now = HostClock.now()
         guard let location = CGEvent(source: nil)?.location else { return }
-        let position = window.map { CaptureGeometry.pixel(for: location, in: $0.frame, pixelSize: pixelSize) } ?? CGPoint(
-            x: (location.x - displayBounds.minX) * scale,
-            y: (location.y - displayBounds.minY) * scale
+        let buttons: [(CGMouseButton, CGEventType)] = [(.left, .leftMouseDown), (.right, .rightMouseDown), (.center, .otherMouseDown)]
+        let reading = PointerTrack.Reading(
+            location: location,
+            isDown: buttons.contains { CGEventSource.buttonState(.combinedSessionState, button: $0.0) },
+            downCount: buttons.reduce(0) { $0 &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: $1.1) }
         )
-        let shape = shapes.current
-
-        if let last = lastTick, last.position != position || last.shape != shape {
-            // Re-emit the resting position so interpolation does not drift across a pause.
-            if let recorded = cursor.last, recorded.time < last.time {
-                cursor.append(CursorSample(time: last.time, position: last.position, shape: last.shape))
-            }
-            cursor.append(CursorSample(time: now, position: position, shape: shape))
-        } else if lastTick == nil {
-            cursor.append(CursorSample(time: now, position: position, shape: shape))
-        }
-        lastTick = (now, position, shape)
-
-        let down = [CGMouseButton.left, .right, .center].contains {
-            CGEventSource.buttonState(.combinedSessionState, button: $0)
-        }
-        if down != buttonsDown {
-            clicks.append(ClickEvent(time: now, position: position, isDown: down))
-            buttonsDown = down
+        track.read(reading, shape: shapes.current, time: HostClock.now()) { point in
+            window.map { CaptureGeometry.pixel(for: point, in: $0.frame, pixelSize: pixelSize) } ?? CGPoint(
+                x: (point.x - displayBounds.minX) * scale,
+                y: (point.y - displayBounds.minY) * scale
+            )
         }
     }
 }

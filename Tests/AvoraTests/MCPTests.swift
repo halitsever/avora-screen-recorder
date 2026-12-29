@@ -186,6 +186,13 @@ struct MCPActionsTests {
         #expect(FileManager.default.fileExists(atPath: root.appending(path: "video.gif").path))
     }
 
+    @Test func aPointerNeedsARecordingAndASpot() async {
+        let idle = await actions().run("show_pointer", ["x": 10, "y": 10])
+        #expect(idle.isError && idle.text.contains("Nothing is being recorded"))
+        let nowhere = await actions().run("show_pointer", ["x": 10])
+        #expect(nowhere.isError && nowhere.text.contains("needs x and y"))
+    }
+
     @Test func nothingToStopIsAnError() async {
         for tool in ["stop_recording", "pause_recording", "resume_recording", "discard_recording"] { #expect(await actions().run(tool, [:]).isError) }
     }

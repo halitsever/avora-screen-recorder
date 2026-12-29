@@ -120,7 +120,7 @@ struct MCPTool {
                 description: "Lists the displays and the open windows that start_recording can record, with their ids and their frames in points from the top left of the main display.",
                 isReadOnly: true),
         MCPTool(name: "start_recording", title: "Start recording",
-                description: "Starts recording a display, one window or an area. Without arguments it records the display under the mouse. Sound, camera and look follow the user's own settings. Tell the user before you start, and call stop_recording when done.",
+                description: "Starts recording a display, one window or an area. Without arguments it records the display under the mouse. Sound, camera and look follow the user's own settings. Tell the user before you start, and call stop_recording when done. The video zooms in on clicks of the Mac's mouse. If you click in apps or web pages yourself, call show_pointer before each click, or the video shows no pointer and no zooms.",
                 arguments: [
                     MCPArgument(name: "display_id", kind: .integer(0...Int(UInt32.max)), description: "Record this display, from list_capture_targets."),
                     MCPArgument(name: "window_id", kind: .integer(0...Int(UInt32.max)), description: "Record only this window, from list_capture_targets."),
@@ -128,6 +128,13 @@ struct MCPTool {
                     MCPArgument(name: "y", kind: .number(coordinate), description: "Top edge of the area."),
                     MCPArgument(name: "width", kind: .number(CaptureGeometry.minimumSize...100_000), description: "Width of the area."),
                     MCPArgument(name: "height", kind: .number(CaptureGeometry.minimumSize...100_000), description: "Height of the area."),
+                ]),
+        MCPTool(name: "show_pointer", title: "Show the pointer",
+                description: "Moves the pointer drawn in the video to a spot and shows a click there, which the video zooms in on. It does not touch the Mac's mouse or click anything. Call it right before each click you make with a tool that does not move the Mac's mouse, such as a browser tool; it answers when the pointer has arrived.",
+                arguments: [
+                    MCPArgument(name: "x", kind: .number(coordinate), description: "In points from the left of the main display, like the frames of list_capture_targets. For a spot in a web page add window.screenX."),
+                    MCPArgument(name: "y", kind: .number(coordinate), description: "In points from the top of the main display. For a spot in a web page add window.screenY + window.outerHeight - window.innerHeight."),
+                    MCPArgument(name: "click", kind: .flag, description: "false only moves the pointer. Left out, it clicks."),
                 ]),
         MCPTool(name: "pause_recording", title: "Pause recording", description: "Pauses the recording. The paused time is left out of the video."),
         MCPTool(name: "resume_recording", title: "Resume recording", description: "Goes on with a paused recording."),
