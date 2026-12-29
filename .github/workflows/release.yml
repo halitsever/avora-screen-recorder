@@ -1,6 +1,6 @@
 name: Release
 
-# Attaches the built app to each published release, which the in-app updater installs.
+# Signs, notarizes and attaches the app to each published release, which the in-app updater installs.
 on:
   release:
     types: [published]
@@ -16,6 +16,8 @@ permissions:
 jobs:
   app:
     runs-on: macos-26
+    # Apple usually answers in minutes; the notarization step gives up after 45.
+    timeout-minutes: 75
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       GH_TOKEN: ${{ github.token }}
@@ -27,6 +29,53 @@ jobs:
         run: |
           version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" Resources/Info.plist)
           test "v$version" = "$TAG" || { echo "Info.plist says $version, tag is $TAG"; exit 1; }
+      # Fails instead of shipping an ad-hoc build, which would lose people's Screen Recording permission.
+      - name: Import the Developer ID certificate
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          for name in P12 P12_PASSWORD NOTARY_KEY NOTARY_KEY_ID NOTARY_ISSUER_ID; do
+            test -n "${!name}" || { echo "::error::The secret for $name is missing, see AGENTS.md"; exit 1; }
+          done
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password=$(uuidgen)
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          (umask 077; printf '%s' "$P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12")
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          identity=$(security find-identity -v -p codesigning "$keychain" | awk '/Developer ID Application/ { print $2; exit }')
+          test -n "$identity" || { echo "::error::The certificate is not a valid Developer ID Application certificate"; exit 1; }
+          echo "SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
       - run: ./scripts/build-app.sh
+      - name: Notarize
+        env:
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          key="$RUNNER_TEMP/notary.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$NOTARY_KEY" > "$key")
+          account=(--key "$key" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID")
+          ditto -c -k --keepParent build/Avora.app upload.zip
+          xcrun notarytool submit upload.zip "${account[@]}" --wait --timeout 45m --output-format json | tee result.json
+          if [ "$(jq -r .status result.json)" != "Accepted" ]; then
+            xcrun notarytool log "$(jq -r .id result.json)" "${account[@]}" || true
+            exit 1
+          fi
+          xcrun stapler staple build/Avora.app
+          spctl --assess --type execute --verbose build/Avora.app
+      # Zipped again, because the ticket is stapled to the app itself.
       - run: ditto -c -k --keepParent build/Avora.app Avora.zip
       - run: gh release upload "$TAG" Avora.zip --clobber
+      - name: Remove the certificate
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

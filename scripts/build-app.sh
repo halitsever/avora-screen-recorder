@@ -33,6 +33,12 @@ icon 1024 icon_512x512@2x
 iconutil --convert icns --output "$resources/AppIcon.icns" "$iconset"
 rm -rf "$iconset"
 
-codesign --force --sign "${SIGN_IDENTITY:--}" "$app"
+# Notarization needs the hardened runtime and a timestamp, which an ad-hoc signature can't have.
+# The runtime blocks the microphone and camera unless the entitlements name them.
+identity="${SIGN_IDENTITY:--}"
+timestamp="--timestamp"
+if [ "$identity" = "-" ]; then timestamp="--timestamp=none"; fi
+codesign --force --options runtime "$timestamp" --entitlements Resources/Avora.entitlements --sign "$identity" "$app"
+codesign --verify --strict "$app"
 
 echo "$app"

@@ -16,6 +16,8 @@ Open-source macOS screen recorder (Swift, ScreenCaptureKit, SwiftUI) with automa
 - `Avora mcp` (`Sources/Avora/MCP`) speaks MCP over stdio and hands tool calls to the running app over a socket in Application Support, because macOS gives Screen Recording permission to the app and not to an assistant's child process. Tools are listed in `MCPTool.swift` and run in `MCPActions.swift`.
 - Without Xcode, `swift test` needs `-F` and `-rpath` flags for the Testing framework in the Command Line Tools.
 - Publishing a GitHub release triggers `.github/workflows/release.yml`, which fails unless `CFBundleShortVersionString` in `Resources/Info.plist` equals the tag without the `v`. The in-app updater installs the `Avora.zip` that workflow uploads.
+- That workflow signs with a Developer ID and notarizes. It needs the repository secrets `DEVELOPER_ID_P12` (base64), `DEVELOPER_ID_P12_PASSWORD`, `NOTARY_KEY` (the text of the App Store Connect `.p8`), `NOTARY_KEY_ID` and `NOTARY_ISSUER_ID`, and fails without them. It builds the tag, so a tag from before `Resources/Avora.entitlements` can't be notarized.
+- The app runs with the hardened runtime. A new protected capability, such as Apple events, needs a key in `Resources/Avora.entitlements` or macOS blocks it without a prompt.
 - `CHANGELOG.md` gets an entry per release.
 - Tests skip pushes that only touch `docs/**`, `**.md` or the root `package.json` and lockfile.
 
