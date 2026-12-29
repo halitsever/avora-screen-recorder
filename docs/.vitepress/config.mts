@@ -4,7 +4,7 @@ import type { AvoraTheme } from './theme/types'
 /** Where the site is published. Set DOCS_URL for a custom domain; the base path follows from it. */
 const url = process.env.DOCS_URL ?? 'https://projects.halit.org/avora-screen-recorder/'
 const base = new URL(url).pathname
-const description = 'Open source screen recorder for Mac that zooms in on your clicks, with a smooth cursor and backgrounds. A free Screen Studio alternative.'
+const description = 'Open source screen recorder for Mac that zooms in on your clicks and that Claude or Cursor can run over MCP. A free Screen Studio alternative.'
 
 const repo = 'https://github.com/halitsever/avora-screen-recorder'
 const license = 'https://opensource.org/licenses/MIT'
@@ -124,6 +124,7 @@ export default defineConfigWithTheme<AvoraTheme>({
   },
   themeConfig: {
     nav: [
+      { text: 'MCP', link: '#mcp' },
       { text: 'Using', link: '#using' },
       { text: 'Auto zoom', link: '#zoom' },
       { text: 'Backgrounds', link: '#backgrounds' },
