@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 - 2026-12-29
+
+- Avora is signed with a Developer ID and notarized by Apple, so it opens with a double-click like any other app.
+- macOS asks for Screen Recording permission one last time after this update. Updates after it keep the permission.
+
 ## 0.6.0 - 2026-12-29
 
 - Avora's window is about a third narrower and its preview is live: it plays a short zoom when the window opens, and clicking anywhere in it zooms in on that spot. Pointing at a backdrop tries it on, and the microphone, the Mac's sound and the camera can be switched right in the window.
