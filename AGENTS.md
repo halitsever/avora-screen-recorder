@@ -4,9 +4,10 @@ Open-source macOS screen recorder (Swift, ScreenCaptureKit, SwiftUI) with automa
 
 ## Verify a change
 
-- CI (`.github/workflows/test.yml`) runs `swift test` on `macos-26` with a 20 minute timeout. Run it before pushing any Swift change.
+- CI (`.github/workflows/test.yml`) runs `swift test` on `macos-26` with a 30 minute timeout. Run it before pushing any Swift change.
 - Package tools version is 6.0, so building needs Xcode 16 or later on macOS 14+. Linux cannot build or test it.
 - `./scripts/build-app.sh` assembles `build/Avora.app`. Without `SIGN_IDENTITY` it signs ad hoc, and macOS asks for Screen Recording permission again after every rebuild.
+- `APP_STORE=1 ./scripts/build-app.sh` builds the Mac App Store copy and `build/Avora.xcarchive`, which Xcode signs and uploads. It is sandboxed and leaves out the updater. Check `Distribution.isAppStore` or `#if APP_STORE` for anything else that must differ. `swift test` covers only the GitHub copy.
 - For website changes: `npm ci && npm run docs:build` from the repository root.
 
 ## Gotchas
@@ -20,6 +21,8 @@ Open-source macOS screen recorder (Swift, ScreenCaptureKit, SwiftUI) with automa
 - The app runs with the hardened runtime. A new protected capability, such as Apple events, needs a key in `Resources/Avora.entitlements` or macOS blocks it without a prompt.
 - `CHANGELOG.md` gets an entry per release.
 - Tests skip pushes that only touch `docs/**`, `**.md` or the root `package.json` and lockfile.
+
+- A sandboxed app may only read files the user picked, its own container and `~/Movies`, and it can't pass arguments to an app it opens. The listing text, screenshots and review notes are in `assets/app-store/`.
 
 ## Docs and site
 

@@ -93,6 +93,17 @@ struct BackgroundPreset: Identifiable, Equatable {
         return fallback
     }
 
+    /// Where a picked picture is read from later. The sandbox forgets the user's pick when Avora
+    /// quits, so the App Store copy keeps its own.
+    static func keep(_ picture: URL) throws -> URL {
+        guard Distribution.isAppStore else { return picture }
+        let folder = RawRecordings.root.deletingLastPathComponent().appending(path: "Backgrounds/\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let copy = folder.appending(path: picture.lastPathComponent)
+        try FileManager.default.copyItem(at: picture, to: copy)
+        return copy
+    }
+
     static let colorPrefix = "color:"
     static let imagePrefix = "image:"
     static let wallpaperID = "wallpaper"

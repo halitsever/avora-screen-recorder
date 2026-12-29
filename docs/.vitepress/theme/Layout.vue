@@ -16,7 +16,7 @@ const { page, theme } = useData<AvoraTheme>()
   <footer class="site-foot">
     <div class="wrap foot-row">
       <span>{{ theme.footer }}</span>
-      <span class="foot-links"><a :href="withBase('/guide')">Guide</a><a :href="withBase('/blog/')">Blog</a><a :href="withBase('/screen-studio-alternative')">vs Screen Studio</a><a :href="withBase('/mac-screen-recorder-with-audio/')">Recording with audio</a><a :href="theme.repo">GitHub</a><a :href="`${theme.repo}/issues`">Issues</a></span>
+      <span class="foot-links"><a :href="withBase('/guide')">Guide</a><a :href="withBase('/blog/')">Blog</a><a :href="withBase('/screen-studio-alternative')">vs Screen Studio</a><a :href="withBase('/mac-screen-recorder-with-audio/')">Recording with audio</a><a :href="withBase('/privacy')">Privacy</a><a :href="theme.repo">GitHub</a><a :href="`${theme.repo}/issues`">Issues</a></span>
     </div>
   </footer>
 </template>

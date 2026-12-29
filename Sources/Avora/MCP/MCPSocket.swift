@@ -6,7 +6,9 @@ enum MCPSocket {
     static let maxLine = 1024 * 1024
 
     static var path: String {
-        RawRecordings.root.deletingLastPathComponent().appending(path: "mcp.sock").path
+        // Application Support in a sandbox container leaves too little of the 104 bytes a socket path may have.
+        if Distribution.isAppStore { return NSHomeDirectory() + "/mcp.sock" }
+        return RawRecordings.root.deletingLastPathComponent().appending(path: "mcp.sock").path
     }
 
     struct Failure: Error {
