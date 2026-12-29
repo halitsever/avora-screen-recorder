@@ -43,8 +43,8 @@ enum UpdateError: LocalizedError {
     }
 }
 
-/// Looks for new releases on GitHub and installs them in place. Builds are signed ad hoc, so
-/// macOS asks for Screen Recording permission again after an update.
+/// Looks for new releases on GitHub and installs them in place. macOS keeps the Screen Recording
+/// permission only between builds signed with the same Developer ID.
 @MainActor
 final class Updater {
     static let repository = "halitsever/avora-screen-recorder"
