@@ -84,7 +84,8 @@ export default defineConfigWithTheme<AvoraTheme>({
   head: [
     /** Cloudflare Web Analytics, one token for every page on projects.halit.org. */
     ['script', { defer: '', src: 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    // Browsers keep a favicon by its address; raise the number when the drawing changes.
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg?v=2` }],
     ['meta', { name: 'theme-color', content: '#0B0C10' }],
     // Link previews need absolute image URLs.
     ['meta', { property: 'og:image', content: `${url}social.png` }],
