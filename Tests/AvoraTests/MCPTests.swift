@@ -221,17 +221,25 @@ struct MCPSocketTests {
     // Socket paths are limited to about 100 characters.
     private let path = "/tmp/avora-\(UUID().uuidString.prefix(8)).sock"
 
-    @Test func callsGoThroughTheSocket() throws {
+    /// The call blocks until the server, in this same process, answers. On a shared Swift thread it
+    /// could hold the very one the answer needs, which hung on machines with few cores.
+    private func call(_ tool: String, _ text: String = "") async -> MCPResult {
+        await withCheckedContinuation { done in
+            DispatchQueue.global().async { [path] in done.resume(returning: MCPCommand.callApp(tool, ["text": text], path: path)) }
+        }
+    }
+
+    @Test func callsGoThroughTheSocket() async throws {
         let server = MCPServer(path: path) { tool, input in MCPResult(text: "\(tool) \(input["text"] ?? "")", isError: true) }
         try server.start()
         defer { server.stop() }
         let long = String(repeating: "ş\n", count: 60_000)
-        #expect(MCPCommand.callApp("echo", ["text": long], path: path) == MCPResult(text: "echo \(long)", isError: true))
+        #expect(await call("echo", long) == MCPResult(text: "echo \(long)", isError: true))
         let mode = try FileManager.default.attributesOfItem(atPath: path)[.posixPermissions] as? Int
         #expect(mode == 0o600)
     }
 
-    @Test func aStoppedServerIsGoneAndCanStartAgain() throws {
+    @Test func aStoppedServerIsGoneAndCanStartAgain() async throws {
         let server = MCPServer(path: path) { _, _ in MCPResult(text: "hi") }
         try server.start()
         server.stop()
@@ -239,24 +247,24 @@ struct MCPSocketTests {
         #expect(throws: MCPSocket.Failure.self) { try MCPSocket.connect(to: path) }
         try server.start()
         defer { server.stop() }
-        #expect(MCPCommand.callApp("x", [:], path: path).text == "hi")
+        #expect(await call("x").text == "hi")
     }
 
-    @Test func aSecondCopyLeavesTheFirstItsSocket() throws {
+    @Test func aSecondCopyLeavesTheFirstItsSocket() async throws {
         let first = MCPServer(path: path) { _, _ in MCPResult(text: "first") }
         try first.start()
         defer { first.stop() }
         #expect(throws: MCPSocket.Failure.self) { try MCPServer(path: path) { _, _ in MCPResult(text: "second") }.start() }
-        #expect(MCPCommand.callApp("x", [:], path: path).text == "first")
+        #expect(await call("x").text == "first")
     }
 
-    @Test func aSocketLeftByACrashIsReplaced() throws {
+    @Test func aSocketLeftByACrashIsReplaced() async throws {
         let left = try MCPSocket.listen(at: path)
         close(left)
         let server = MCPServer(path: path) { _, _ in MCPResult(text: "new") }
         try server.start()
         defer { server.stop() }
-        #expect(MCPCommand.callApp("x", [:], path: path).text == "new")
+        #expect(await call("x").text == "new")
     }
 }
 
