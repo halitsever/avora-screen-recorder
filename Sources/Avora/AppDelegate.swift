@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -12,6 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private lazy var settingsWindow = SettingsWindowController(preferences: preferences)
     private let editor = EditorWindowController()
     private let updater = Updater()
+    private lazy var assistants = MCPActions(controller: controller, preferences: preferences, openEditor: { [weak self] in self?.editor.open($0) })
+    private lazy var assistantServer = MCPServer { [assistants] in await assistants.run($0, $1) }
+    private var assistantSetting: AnyCancellable?
     private var statusItem: NSStatusItem!
     private var clock: Timer?
     private var hotKeys: [GlobalHotKey] = []
@@ -34,10 +38,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         register(.togglePause) { [weak self] in self?.togglePause() }
         register(.restart) { [weak self] in self?.restartRecording() }
         Task.detached(priority: .utility) { RawRecordings.removeExpired() }
+        // Runs once right away and again whenever the setting changes.
+        assistantSetting = preferences.$allowsAssistants.removeDuplicates().sink { [weak self] in self?.letAssistantsIn($0) }
         offerRecovery()
         updater.onChange = { [weak self] in self?.refreshButton() }
-        updater.isBusy = { [weak self] in self?.controller.state != .idle }
+        updater.isBusy = { [weak self] in self.map { $0.controller.state != .idle || $0.assistants.isWorking } ?? false }
         updater.startChecking()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        assistantServer.stop()
+    }
+
+    private func letAssistantsIn(_ allowed: Bool) {
+        guard allowed else { return assistantServer.stop() }
+        do { try assistantServer.start() } catch { NSLog("Avora: could not open the MCP socket: \(error)") }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {

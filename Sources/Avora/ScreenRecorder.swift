@@ -19,7 +19,16 @@ struct CaptureTarget {
         guard let display = content.displays.first(where: { CGDisplayBounds($0.displayID).contains(mouse) })
             ?? content.displays.first
         else { throw RecorderError.noDisplay }
+        return whole(display, in: content)
+    }
 
+    static func display(_ id: CGDirectDisplayID) async throws -> CaptureTarget {
+        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+        guard let display = content.displays.first(where: { $0.displayID == id }) else { throw RecorderError.noDisplay }
+        return whole(display, in: content)
+    }
+
+    private static func whole(_ display: SCDisplay, in content: SCShareableContent) -> CaptureTarget {
         let ownApp = content.applications.filter { $0.bundleIdentifier == Bundle.main.bundleIdentifier }
         let filter = SCContentFilter(display: display, excludingApplications: ownApp, exceptingWindows: [])
         let bounds = CGDisplayBounds(display.displayID)

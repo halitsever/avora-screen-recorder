@@ -30,6 +30,7 @@ Open-source screen recorder for Mac with automatic click-to-zoom, a smooth curso
 - [**Editor**](https://projects.halit.org/avora-screen-recorder/#using) - cut, split and speed up clips or just the typing, adjust zooms, blur private info and faces automatically, crop, edit captions, with undo.
 - [**Cursor and shortcuts**](https://projects.halit.org/avora-screen-recorder/#using) - click effects, a cursor that fades when idle, and a badge for the shortcuts you press.
 - [**Export settings**](https://projects.halit.org/avora-screen-recorder/#hood) - MP4, HEVC, ProRes or GIF in any shape from 16:9 to 9:16, saved as presets, copied straight to the clipboard if you like.
+- [**AI assistants**](https://projects.halit.org/avora-screen-recorder/#using) - a built-in MCP server lets Claude, Cursor and others record, read transcripts and export videos, once you turn it on in Settings.
 - [**Re-render**](https://projects.halit.org/avora-screen-recorder/#install) - raw recordings are kept for 7 days, so you can render them again with another background.
 
 <p align="center" >

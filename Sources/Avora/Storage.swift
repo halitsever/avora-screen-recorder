@@ -13,6 +13,9 @@ enum HostClock {
 struct RecordingFolder {
     let url: URL
 
+    /// The folder's name, which is unique among the recordings.
+    var id: String { url.lastPathComponent }
+
     var video: URL { url.appending(path: "screen.mov") }
     var log: URL { url.appending(path: "input.json") }
     /// Input written while recording, so a crash still leaves something to recover.
@@ -145,11 +148,14 @@ enum RawRecordings {
     }
 
     /// The newest recording that finished, which the editor opens.
-    static func latest(in root: URL = root) -> RecordingFolder? {
+    static func latest(in root: URL = root) -> RecordingFolder? { finished(in: root).first }
+
+    /// Every recording that finished, newest first.
+    static func finished(in root: URL = root) -> [RecordingFolder] {
         recordings(in: root)
             .map(RecordingFolder.init(url:))
             .filter { FileManager.default.fileExists(atPath: $0.video.path) && FileManager.default.fileExists(atPath: $0.log.path) }
-            .max { created($0.url) < created($1.url) }
+            .sorted { created($0.url) > created($1.url) }
     }
 
     /// Recordings cut short by a crash: screen video and input saved along the way, never finished.

@@ -42,6 +42,14 @@ final class RecordingController: ObservableObject {
     /// Called with the raw recording after its video is saved.
     var onFinished: ((RecordingFolder) -> Void)?
 
+    /// A finished recording and the video made from it.
+    struct Saved {
+        let folder: RecordingFolder
+        let video: URL
+    }
+    /// The last one since Avora was opened.
+    private(set) var lastSaved: Saved?
+
     private var session: Session?
     private var checkpoints: Task<Void, Never>?
 
@@ -246,8 +254,10 @@ final class RecordingController: ObservableObject {
         if restart { await start(reusing: session.target) }
     }
 
-    func stop() async {
-        guard case .recording = state, let session else { return }
+    /// `quietly` leaves Finder, the clipboard and the editor alone.
+    @discardableResult
+    func stop(quietly: Bool = false) async -> Saved? {
+        guard case .recording = state, let session else { return nil }
         checkpoints?.cancel()
         state = .rendering(progress: 0)
         defer {
@@ -301,13 +311,19 @@ final class RecordingController: ObservableObject {
                     if case .rendering = self.state { self.state = .rendering(progress: value) }
                 }
             }
-            let after = Preferences.shared.afterRecording
-            if after != .copy { NSWorkspace.shared.activateFileViewerSelecting([movie]) }
-            if after != .reveal { Clipboard.copy(file: movie) }
-            onFinished?(folder)
+            let saved = Saved(folder: folder, video: movie)
+            lastSaved = saved
+            if !quietly {
+                let after = Preferences.shared.afterRecording
+                if after != .copy { NSWorkspace.shared.activateFileViewerSelecting([movie]) }
+                if after != .reveal { Clipboard.copy(file: movie) }
+                onFinished?(folder)
+            }
             Task.detached(priority: .utility) { RawRecordings.removeExpired() }
+            return saved
         } catch {
             onError?(error)
+            return nil
         }
     }
 }

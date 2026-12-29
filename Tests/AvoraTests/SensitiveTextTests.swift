@@ -42,7 +42,7 @@ struct SensitiveTextTests {
         #expect(masks.allSatisfy { $0.kind == .blur })
     }
 
-    @Test func visionFindsTheAddressWhereItIsDrawn() throws {
+    @Test func visionFindsTheAddressWhereItIsDrawn() async throws {
         let width = 1600, height = 1000
         let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
                                              space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -59,7 +59,7 @@ struct SensitiveTextTests {
         NSGraphicsContext.restoreGraphicsState()
         let image = try #require(context.makeImage())
 
-        let boxes = try SensitiveScanner.detect(.text, in: image)
+        let boxes = try await SensitiveScanner.detect(.text, in: image)
         #expect(boxes.count == 1)
         let box = try #require(boxes.first)
         // Drawn 800 pt up from the bottom, so near the top in a top-left frame.
