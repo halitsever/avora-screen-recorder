@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3 - 2026-12-29
+
+- Recordings of an assistant at work show its pointer, its clicks and the zooms. Assistants that click without moving the Mac's mouse, as browser tools do, tell Avora where they click with the new MCP tool `show_pointer`.
+- An assistant that stops a recording is told how many clicks it has, and what to do when there are none.
+- Very short clicks are no longer missed.
+
 ## 0.6.2 - 2026-12-29
 
 - Avora's icon and logo are red, like the rest of the app since 0.6.0. The leaf stays.
