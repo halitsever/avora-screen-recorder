@@ -18,7 +18,7 @@ import { presets, selectedBackground } from '../backgrounds'
       >
         <i :style="{ background: p.css }" />
         <b>{{ p.name }}</b>
-        <code>{{ p.id }}{{ p.id === 'avora' ? ' · default' : '' }}</code>
+        <code>{{ p.id }}{{ p.id === 'iris' ? ' · default' : '' }}</code>
       </button>
     </div>
   </div>
