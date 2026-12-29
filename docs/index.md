@@ -6,17 +6,46 @@ ogTitle: 'Avora: your screen, already edited'
 
 <HeroSection>
 
-<p class="eyebrow">Open source screen recorder for Mac</p>
+<p class="eyebrow">Open source screen recorder for Mac, with MCP</p>
 
-# Your screen,<br><span class="hl">already edited.</span>
+# Ask your AI.<br><span class="hl">Get the video.</span>
 
-Avora is a free, open source screen recorder for Mac that zooms in on your clicks. It hands back a polished video with smooth zooms, a clean cursor, sound and a backdrop already in place. Press stop and it is ready to share.
+Avora is a free, open source screen recorder for Mac that zooms in on your clicks. Tell Claude or Cursor to record your screen, do your thing, and get back an edited video with smooth zooms and a clean cursor. Or press record yourself.
 
-<div class="ctas"><a class="btn primary" href="https://github.com/halitsever/avora-screen-recorder/releases/latest">Download</a><a class="btn ghost" href="#using">See what it does ↓</a></div>
+<div class="ctas"><a class="btn primary" href="https://github.com/halitsever/avora-screen-recorder/releases/latest">Download</a><a class="btn ghost" href="#mcp">Connect your assistant ↓</a></div>
 
 <p class="meta">macOS 14+ · Swift · MIT</p>
 
 </HeroSection>
+
+<DocSection id="mcp" kicker="MCP server">
+
+## Your assistant<br>presses record.
+
+Avora has a built-in [MCP](https://modelcontextprotocol.io) server, so you can ask for a recording in the chat you already have open. In **Settings…**, open **MCP**, turn on **Let AI assistants use Avora** and copy the setup for Claude Code, Claude Desktop, Cursor or another assistant.
+
+<CardGrid>
+<TypedTerminal :lines="[['$ ', 'claude mcp add --scope user avora -- /Applications/Avora.app/Contents/MacOS/Avora mcp'], ['', '# once, after turning it on in Settings'], ['$ ', 'claude'], ['> ', 'Record my screen while I show the new checkout'], ['', '# Avora starts, and the menu bar shows it']]" />
+<div class="cards">
+<InfoCard title="What you can ask for">
+
+- Record a screen, one window or an area, then pause, resume or stop
+- Export a recording as a GIF, a vertical video or in 4K, with another backdrop or with captions
+- Read what was said, as a transcript written on your Mac
+- Open a recording in the editor, so you can finish it by hand
+
+</InfoCard>
+<InfoCard title="You stay in charge">
+
+The server is off until you turn it on, and it runs only on your Mac. The menu bar shows every recording an assistant starts, and you can stop it there. While the server is on, any app you run can connect to it.
+
+Avora does the recording. The clicking in the video is yours.
+
+</InfoCard>
+</div>
+</CardGrid>
+
+</DocSection>
 
 <UsingSection id="using" kicker="Using Avora">
 
@@ -32,7 +61,7 @@ Choose **Record Screen**, do your thing, then **Stop Recording**, or press **⌃
 - **The editor.** The editor opens on its own once a recording is saved, and **Edit Last Recording…** brings it back. Turn that off under **After Recording** in **Settings…**. Cut, split and speed up clips with voices keeping their pitch; move, resize and add zooms or pin their focus; blur or highlight part of the screen for a while; hide the cursor or the camera where they get in the way; crop the recording; edit captions. **Auto Blur** reads the screen on the Mac and blurs email addresses, phone and card numbers, IBANs, API keys or faces wherever they show up. Everything can be undone, and **Export** saves a new video, copies it, or saves a single frame.
 - **Working in the editor.** The editor fills the screen. Click a block on the timeline to select it, press ⌫ to delete it, drag its body to move it or an edge to make it shorter or longer, and right-click it for more. The inspector on the right takes an exact start, end or length, typed as `2.5`, `2,5` or `0:02.50`. Pinch, or scroll with ⌘ held, to zoom the timeline in on short zooms, and edges snap to the playhead and to other blocks. The backdrop, frame, shape, cursor, camera bubble, captions and export settings sit in the inspector's tabs too, and the preview follows them as you change them. They are the same settings as in **Settings…**.
 - **Its own window too.** **Open Avora…** in the menu opens it, as does opening the app again while it runs. Click anywhere in its preview to see the zoom at work, move over a backdrop to try it on, and pick what to record along with the microphone, the Mac's sound and the camera. Avora shows a Dock icon while a window is open and goes back to the menu bar when you close it.
-- **AI assistants.** Avora has a built-in [MCP](https://modelcontextprotocol.io) server. Turn on **Let AI assistants use Avora** under **MCP** in **Settings…**, copy the setup for Claude Code, Claude Desktop, Cursor or another assistant, and it can record a screen, window or area, read what was said, export in any shape or format and open a recording in the editor. It is off until you turn it on, works only on your Mac, and the menu bar shows every recording it starts. While it is on, any app you run can connect.
+- **AI assistants.** Claude, Cursor and others can record, export and read transcripts through Avora's [MCP server](#mcp), once you turn it on.
 - **Permissions.** The first recording asks for Screen Recording access. The microphone, camera, captions and keyboard shortcuts each ask the first time you turn them on.
 - **Crash safe.** Recordings are saved as they go. If Avora stops in the middle of one, it offers to turn what was saved into a video the next time it opens.
 

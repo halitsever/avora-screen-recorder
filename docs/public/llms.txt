@@ -6,7 +6,8 @@ Download Avora.zip from https://github.com/halitsever/avora-screen-recorder/rele
 
 ## Docs
 
-- [Using Avora](https://projects.halit.org/avora-screen-recorder/#using): recording the screen, a window or an area, sound, camera, captions, keyboard badges, the editor and the built-in MCP server for AI assistants
+- [MCP server](https://projects.halit.org/avora-screen-recorder/#mcp): letting Claude, Cursor and other assistants record the screen, export videos and read transcripts
+- [Using Avora](https://projects.halit.org/avora-screen-recorder/#using): recording the screen, a window or an area, sound, camera, captions, keyboard badges and the editor
 - [Automatic zoom](https://projects.halit.org/avora-screen-recorder/#zoom): how clicks become zooms and how the camera follows your work
 - [Backgrounds](https://projects.halit.org/avora-screen-recorder/#backgrounds): no backdrop by default, gradients, colors, pictures and wallpaper
 - [Install](https://projects.halit.org/avora-screen-recorder/#install): download, updates, building from source and re-rendering a recording from the command line
