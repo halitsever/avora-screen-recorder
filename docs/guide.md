@@ -64,6 +64,8 @@ Videos have no backdrop by default: the recording fills the frame with no paddin
 
 Claude, Cursor and others can record, export and read transcripts through Avora's MCP server, once you turn it on. [How to connect one](./#mcp).
 
+Some assistants click without moving the Mac's mouse, as browser tools do. From version 0.6.3 they can tell Avora where they click with the `show_pointer` tool, and the video shows the pointer moving there and zooms in. Assistants learn this from Avora, so you don't have to ask for it. After updating Avora, restart your assistant so it sees the tool.
+
 ## Permissions {#permissions}
 
 The first recording asks for Screen Recording access. The microphone, camera, captions and keyboard shortcuts each ask the first time you turn them on.

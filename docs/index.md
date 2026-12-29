@@ -28,7 +28,7 @@ claude mcp add --scope user avora -- /Applications/Avora.app/Contents/MacOS/Avor
 
 For Claude Desktop, Cursor and others, the same settings page has a config to copy.
 
-Your assistant can record a screen, a window or an area, export the video as a GIF, vertical or in 4K, and read the transcript. Avora does the recording, not the clicking.
+Your assistant can record a screen, a window or an area, export the video as a GIF, vertical or in 4K, and read the transcript. Avora does the recording, not the clicking. When your assistant does the clicking, the video can show its pointer and zoom in there too.
 
 The server is off until you turn it on and runs only on your Mac. While it is on, any app you run can connect to it. The menu bar shows every recording, and you can stop it there.
 
