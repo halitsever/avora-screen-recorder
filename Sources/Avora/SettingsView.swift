@@ -212,7 +212,7 @@ private struct SoundSection: View {
         .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasConnectedNotification)) { _ in microphones = MicrophoneRecorder.devices }
         .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasDisconnectedNotification)) { _ in microphones = MicrophoneRecorder.devices }
         Section {
-            Toggle("Record the Mac's sound", isOn: $preferences.recordsSystemAudio)
+            Toggle("Record system audio", isOn: $preferences.recordsSystemAudio)
         } footer: {
             Text("Your voice and the Mac's sound are kept apart and mixed on export.").font(.caption).foregroundStyle(.secondary)
         }
@@ -224,7 +224,7 @@ private struct KeyboardSection: View {
 
     var body: some View {
         Section {
-            Toggle("Show the shortcuts you press", isOn: asking($settings.showsShortcuts))
+            Toggle("Show keyboard shortcuts", isOn: asking($settings.showsShortcuts))
             Toggle("Note when you type", isOn: asking($settings.notesTyping))
         } header: {
             Text("Keyboard")

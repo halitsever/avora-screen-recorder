@@ -71,6 +71,8 @@ struct PreviewStage: View {
                     .scaleEffect(camera.scale / Self.detail)
                     .frame(width: desktop.width, height: desktop.height)
                     .offset(camera.offset(for: desktop))
+                    // Keeps its text from running into the timer on top.
+                    .blur(radius: isCovered ? 5 : 0)
                 if showsCamera { cameraBubble(in: stage) }
                 overlay
             }
@@ -100,6 +102,13 @@ struct PreviewStage: View {
         .accessibilityLabel("Preview of a video with the \(preset.name) backdrop")
         .onChange(of: opening, initial: true) { play() }
         .onDisappear { take?.cancel() }
+    }
+
+    private var isCovered: Bool {
+        switch state {
+        case .recording, .rendering: true
+        case .idle, .starting: false
+        }
     }
 
     private func desktopView(size: CGSize) -> some View {
