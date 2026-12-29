@@ -61,6 +61,8 @@ struct RecordingFolder {
 
     static func newMovieURL(fileExtension: String = "mp4") throws -> URL {
         let movies = FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask)[0]
+            // In the sandbox this is a link in the container, and assistants are told the real path.
+            .resolvingSymlinksInPath()
             .appending(path: "Avora", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: movies, withIntermediateDirectories: true)
         return movies.appending(path: "Avora \(timestamp()).\(fileExtension)")

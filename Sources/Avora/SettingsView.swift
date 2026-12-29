@@ -229,7 +229,7 @@ private struct KeyboardSection: View {
         } header: {
             Text("Keyboard")
         } footer: {
-            Text("Lets the editor speed up typing. Avora notes when you type, never what. Both need Accessibility access.")
+            Text("Lets the editor speed up typing. Avora notes when you type, never what. Both need \(KeystrokeRecorder.permission) access.")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }

@@ -107,7 +107,7 @@ struct BackdropSection: View {
         panel.allowedContentTypes = [.image]
         panel.message = "Pick a picture for the backdrop. Avora fills the frame with it."
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        preferences.backgroundID = BackgroundPreset.imagePrefix + url.path
+        do { preferences.backgroundID = BackgroundPreset.imagePrefix + (try BackgroundPreset.keep(url)).path } catch { NSAlert(error: error).runModal() }
     }
 
     private static func id(for color: Color) -> String {

@@ -297,6 +297,9 @@ final class MCPActions {
                 throw MCPError("There is no background \(id). Use color:RRGGBB, image:<path>, wallpaper or one of: \(BackgroundPreset.all.map(\.id).joined(separator: ", ")).")
             }
         }
+        if Distribution.isAppStore, case let .image(url) = background.fill, !FileManager.default.isReadableFile(atPath: url.path) {
+            throw MCPError("macOS does not let Avora read \(url.path). Put the picture in the Movies folder, or ask the user to pick it in Avora.")
+        }
         return OutputStyle(settings: settings, background: background)
     }
 

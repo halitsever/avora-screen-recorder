@@ -68,7 +68,7 @@ Some assistants click without moving the Mac's mouse, as browser tools do. From 
 
 ## Permissions {#permissions}
 
-The first recording asks for Screen Recording access. The microphone, camera, captions and keyboard shortcuts each ask the first time you turn them on.
+The first recording asks for Screen Recording access. The microphone, camera, captions and keyboard shortcuts each ask the first time you turn them on. What Avora keeps and where is on the [privacy page](./privacy).
 
 ## If Avora stops while recording {#recovery}
 
@@ -101,6 +101,8 @@ open build/Avora.app
 The build script signs the app ad hoc. macOS ties the permission to the signature, so after a rebuild you may have to switch Avora off and on again in System Settings. Set `SIGN_IDENTITY` to a certificate from your keychain to keep the permission across builds.
 
 The zoom logic lives in `Sources/ZoomEngine` with no UI code, and `swift test` covers it. The app itself is in `Sources/Avora`.
+
+`APP_STORE=1 ./scripts/build-app.sh` builds the sandboxed copy for the Mac App Store. It has no updater, because the store installs updates, and shows keyboard shortcuts with Input Monitoring access instead of Accessibility.
 
 GitHub Actions builds each release from its tag, signs it with a Developer ID and has Apple notarize it. The signature stays the same between releases, so macOS keeps the Screen Recording permission when Avora updates.
 

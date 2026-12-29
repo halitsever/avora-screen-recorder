@@ -20,8 +20,10 @@ jobs:
   test:
     runs-on: macos-26
     # A hung media test otherwise holds the runner for the full six hours.
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - run: swift --version
       - run: swift test
+      - name: Build the App Store copy
+        run: APP_STORE=1 ./scripts/build-app.sh

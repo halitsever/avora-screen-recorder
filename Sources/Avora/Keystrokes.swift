@@ -28,13 +28,20 @@ enum KeyLabel {
 }
 
 /// Listens for shortcuts anywhere on the Mac while recording. macOS only delivers them once
-/// Avora is allowed under Accessibility.
+/// Avora is allowed under Accessibility. A sandboxed app can't ask for that, so the App Store copy
+/// listens through an event tap, which needs Input Monitoring instead.
 final class KeystrokeRecorder: @unchecked Sendable {
     private let lock = NSLock()
     private let notesTyping: Bool
     private var presses: [(host: Double, label: String)] = []
     private var typing: [Double] = []
+    #if APP_STORE
+    static let permission = "Input Monitoring"
+    private var tap: CFMachPort?
+    #else
+    static let permission = "Accessibility"
     private var monitor: Any?
+    #endif
     /// Avora's own shortcuts start and stop the recording; they don't belong in it.
     private let ignored = Set([Shortcut.toggleRecording, .togglePause, .restart].map(\.display))
 
@@ -43,27 +50,58 @@ final class KeystrokeRecorder: @unchecked Sendable {
         self.notesTyping = notesTyping
     }
 
-    /// Asks for Accessibility access the first time; returns whether it is granted.
+    /// Asks for access the first time; returns whether it is granted.
     @discardableResult
     static func requestAccess() -> Bool {
+        #if APP_STORE
+        CGPreflightListenEventAccess() || CGRequestListenEventAccess()
+        #else
         AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary)
+        #endif
     }
 
+    #if APP_STORE
     func start() {
-        monitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard let self else { return }
-            if notesTyping { lock.withLock { self.typing.append(event.timestamp) } }
-            guard let label = KeyLabel.make(keyCode: event.keyCode, characters: event.charactersIgnoringModifiers ?? "", modifiers: event.modifierFlags),
-                  !ignored.contains(label)
-            else { return }
-            // Event timestamps count from boot, like the host clock the capture runs on.
-            lock.withLock { self.presses.append((event.timestamp, label)) }
-        }
+        let tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .tailAppendEventTap, options: .listenOnly,
+                                    eventsOfInterest: 1 << CGEventType.keyDown.rawValue, callback: { _, type, event, owner in
+            guard let owner else { return Unmanaged.passUnretained(event) }
+            let recorder = Unmanaged<KeystrokeRecorder>.fromOpaque(owner).takeUnretainedValue()
+            if type == .keyDown {
+                if let press = NSEvent(cgEvent: event) { recorder.note(press) }
+            } else if let tap = recorder.tap {
+                // macOS switches a tap off when it was slow once.
+                CGEvent.tapEnable(tap: tap, enable: true)
+            }
+            return Unmanaged.passUnretained(event)
+        }, userInfo: Unmanaged.passUnretained(self).toOpaque())
+        guard let tap else { return }
+        self.tap = tap
+        CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes)
+    }
+
+    func stop() {
+        // Ends the run loop source too.
+        if let tap { CFMachPortInvalidate(tap) }
+        tap = nil
+    }
+    #else
+    func start() {
+        monitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] in self?.note($0) }
     }
 
     func stop() {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+    }
+    #endif
+
+    private func note(_ event: NSEvent) {
+        if notesTyping { lock.withLock { typing.append(event.timestamp) } }
+        guard let label = KeyLabel.make(keyCode: event.keyCode, characters: event.charactersIgnoringModifiers ?? "", modifiers: event.modifierFlags),
+              !ignored.contains(label)
+        else { return }
+        // Event timestamps count from boot, like the host clock the capture runs on.
+        lock.withLock { presses.append((event.timestamp, label)) }
     }
 
     /// When keys were pressed, outside pauses and counted from the first video frame.

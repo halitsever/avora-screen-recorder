@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 /// `Avora mcp` is what an assistant starts: it speaks MCP over stdin and stdout and hands tool
 /// calls to the app. macOS ties Screen Recording to the app that asks, so the assistant's own
@@ -48,11 +48,17 @@ enum MCPCommand {
     private static func launchedApp(_ path: String) -> Int32? {
         let app = Bundle.main.bundleURL
         guard isAllowed, app.pathExtension == "app" else { return nil }
+        #if APP_STORE
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = false
+        NSWorkspace.shared.openApplication(at: app, configuration: configuration)
+        #else
         let open = Process()
         open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
         open.arguments = ["-g", app.path]
         open.standardOutput = FileHandle.nullDevice
         guard (try? open.run()) != nil else { return nil }
+        #endif
         for _ in 0..<75 {
             usleep(200_000)
             if let socket = try? MCPSocket.connect(to: path) { return socket }

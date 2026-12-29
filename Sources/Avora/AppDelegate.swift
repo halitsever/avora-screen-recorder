@@ -12,7 +12,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     )
     private lazy var settingsWindow = SettingsWindowController(preferences: preferences)
     private let editor = EditorWindowController()
+    #if !APP_STORE
     private let updater = Updater()
+    #endif
     private lazy var assistants = MCPActions(controller: controller, preferences: preferences, openEditor: { [weak self] in self?.editor.open($0) })
     private lazy var assistantServer = MCPServer { [assistants] in await assistants.run($0, $1) }
     private var assistantSetting: AnyCancellable?
@@ -41,9 +43,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // Runs once right away and again whenever the setting changes.
         assistantSetting = preferences.$allowsAssistants.removeDuplicates().sink { [weak self] in self?.letAssistantsIn($0) }
         offerRecovery()
+        #if !APP_STORE
         updater.onChange = { [weak self] in self?.refreshButton() }
         updater.isBusy = { [weak self] in self.map { $0.controller.state != .idle || $0.assistants.isWorking } ?? false }
         updater.startChecking()
+        #endif
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -92,7 +96,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item("Open Videos Folder", #selector(openVideosFromMenu), key: ""))
         menu.addItem(clearItem())
         menu.addItem(.separator())
+        #if !APP_STORE
         menu.addItem(updateItem())
+        #endif
         menu.addItem(item("Quit Avora", #selector(NSApplication.terminate(_:)), key: "q", target: NSApp))
     }
 
@@ -229,6 +235,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    #if !APP_STORE
     private func updateItem() -> NSMenuItem {
         if updater.isInstalling { return NSMenuItem(title: "Downloading Update…", action: nil, keyEquivalent: "") }
         if let update = updater.available { return item("Update to Avora \(update.version)…", #selector(installUpdate), key: "") }
@@ -279,6 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         default: break
         }
     }
+    #endif
 
     @objc private func clearRawRecordings() {
         let alert = NSAlert()

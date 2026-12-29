@@ -1,12 +1,5 @@
 import AppKit
 
-/** A release newer than the running app, with the zipped app to install. */
-struct AppUpdate: Equatable {
-    let version: String
-    let download: URL
-    let page: URL
-}
-
 enum AppVersion {
     static var current: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
@@ -27,6 +20,15 @@ enum AppVersion {
         }
         return false
     }
+}
+
+// The App Store installs updates itself and refuses apps that do it on their own.
+#if !APP_STORE
+/** A release newer than the running app, with the zipped app to install. */
+struct AppUpdate: Equatable {
+    let version: String
+    let download: URL
+    let page: URL
 }
 
 enum UpdateError: LocalizedError {
@@ -164,3 +166,4 @@ final class Updater {
         }
     }
 }
+#endif
