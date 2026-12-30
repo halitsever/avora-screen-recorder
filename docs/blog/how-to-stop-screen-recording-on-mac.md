@@ -1,20 +1,23 @@
 ---
-title: "How to Stop a Screen Recording on Mac"
+title: "How to Stop Screen Recording on Mac, Even If It Is Stuck"
 titleTemplate: false
-description: "Stop a screen recording on Mac with the Stop button in the menu bar or Command-Control-Esc, find the button when it is hidden, and stop Avora from any app."
+description: "Press Command-Control-Esc or click Stop in the menu bar. If the button is hidden, the shortcut fails or the recording is frozen, find the fix for your case."
 headline: "Two ways to stop a screen recording on your Mac"
 date: "2026-11-28"
+updated: "2026-12-30"
 keyword: "how to stop screen recording on mac"
-faq: [{"q": "What is the shortcut to stop screen recording on a Mac?", "a": "Command-Control-Esc stops a recording made with the Screenshot toolbar or QuickTime Player."}, {"q": "Why can't I stop my screen recording on Mac?", "a": "The Stop button lives in the menu bar, which hides when an app is in full screen. Move the pointer to the top of the screen or press Command-Control-Esc."}, {"q": "Does stopping a recording save it automatically?", "a": "Yes. The built-in recorder saves the file as soon as you stop, to the desktop unless you chose another place under Options."}]
+faq: [{"q": "What is the shortcut to stop screen recording on a Mac?", "a": "Command-Control-Esc stops a recording made with the Screenshot toolbar or QuickTime Player."}, {"q": "Why can't I stop my screen recording on Mac?", "a": "Usually the Stop button is hidden, because the menu bar disappears when an app is in full screen. Move the pointer to the top of the screen or press Command-Control-Esc. If the recorder is frozen, quit screencaptureui in Activity Monitor."}, {"q": "Does stopping a recording save it automatically?", "a": "Yes. The built-in recorder saves the file after you stop, to the desktop unless you chose another place under Options."}, {"q": "Can a Mac screen recording stop by itself after a set time?", "a": "The Screenshot toolbar's timer only delays the start. In Terminal, screencapture -V 60 demo.mov records for 60 seconds and then stops."}]
 ---
 
 <div class="post wrap">
 
 # Two ways to stop a screen recording on your Mac
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">A Mac screen recording keeps going until you stop it. There are two ways to stop the built-in recorder: a button in the menu bar and a keyboard shortcut. Both work whether you started from the Screenshot toolbar or from QuickTime Player.</p>
+<p class="lead">Press <kbd>Command</kbd> <kbd>Control</kbd> <kbd>Esc</kbd>, or click the Stop button in the menu bar. Both work whether you started from the Screenshot toolbar or from QuickTime Player. If neither does, pick what you see and get the steps for it.</p>
+
+<StepFinder guide="stop" />
 
 ## Stop the built-in recorder
 
@@ -36,6 +39,39 @@ In QuickTime Player, **File › New Screen Recording** (<kbd>Control</kbd> <kbd>
 - **Too many menu bar icons.** On a small screen, icons can be pushed under the camera notch. The keyboard shortcut still works.
 - **You recorded with another app.** Third-party recorders have their own stop control. Check that app's icon in the menu bar or its window.
 
+## The recording is stuck
+
+A long recording takes a moment to save, so give it time first. If nothing happens:
+
+1. Click the Stop button in the menu bar, even if the shortcut did nothing. Some Mac owners reported that the shortcut stopped working in macOS 15.0 and came back in 15.2, so an update can be the fix.
+2. Open **Activity Monitor** and search for **screencaptureui**. That is the Screenshot recorder, and it runs the recording for QuickTime Player too, which is why force quitting QuickTime may change nothing.
+3. Select it, click the Stop button in the toolbar and choose **Quit**. Use **Force Quit** only if that fails. Apple describes both on its [force quit page](https://support.apple.com/en-us/102586).
+
+Quitting the recorder this way can cost you the recording.
+
+## Stop after a set time
+
+The timer under **Options** only delays the start. To record for a fixed time, use the `screencapture` command that comes with macOS. This one records the screen for 60 seconds and stops:
+
+```bash
+screencapture -V 60 ~/Desktop/demo.mov
+```
+
+Add `-g` for the default microphone and `-k` to show clicks. These options come from the command's own manual on macOS 26.7 (`man screencapture`). Terminal needs permission to record the screen the first time.
+
+## The recording stops by itself
+
+macOS rarely says why. Check these in order:
+
+- **Free space.** Look in **System Settings › General › Storage**. A full disk leaves no room for the file.
+- **Sleep.** Keep the lid open and the display awake. `caffeinate -d` in Terminal does that until you press <kbd>Control</kbd> <kbd>C</kbd>.
+- **The save location.** Pick a folder on the Mac itself under **Options**, not a network or external drive.
+- **An update.** Install the latest version of macOS and try a short recording.
+
+## Something is recording and you do not know what
+
+A purple dot in the menu bar means the system audio is being recorded, an orange dot means the microphone is on, and only one dot is shown at a time. Open **Control Center** to see more. To stop an app for good, open **System Settings › Privacy & Security › Screen & System Audio Recording** and switch it off there. Apple explains the list in [its privacy guide](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac).
+
 ## Stop, pause or restart in Avora
 
 [Avora](/) is a free, open source screen recorder for Mac (macOS 14 or later). It lives in the menu bar and can be stopped three ways:
@@ -56,11 +92,15 @@ Command-Control-Esc stops a recording made with the Screenshot toolbar or QuickT
 
 ### Why can't I stop my screen recording on Mac?
 
-The Stop button lives in the menu bar, which hides when an app is in full screen. Move the pointer to the top of the screen or press Command-Control-Esc.
+Usually the Stop button is hidden, because the menu bar disappears when an app is in full screen. Move the pointer to the top of the screen or press Command-Control-Esc. If the recorder is frozen, quit screencaptureui in Activity Monitor.
 
 ### Does stopping a recording save it automatically?
 
-Yes. The built-in recorder saves the file as soon as you stop, to the desktop unless you chose another place under Options.
+Yes. The built-in recorder saves the file after you stop, to the desktop unless you chose another place under Options.
+
+### Can a Mac screen recording stop by itself after a set time?
+
+The Screenshot toolbar's timer only delays the start. In Terminal, screencapture -V 60 demo.mov records for 60 seconds and then stops.
 
 ## Related posts
 

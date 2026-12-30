@@ -12,7 +12,7 @@ description: "Guides to screen recording on Mac: start and stop, QuickTime, syst
 
 ## [How to stop a screen recording on Mac](/blog/how-to-stop-screen-recording-on-mac)
 
-Stop a screen recording on Mac with the Stop button in the menu bar or Command-Control-Esc, find the button when it is hidden, and stop Avora from any app.
+Press Command-Control-Esc or click Stop in the menu bar. If the button is hidden, the shortcut fails or the recording is frozen, find the fix for your case.
 
 ## [How to screen record on Mac](/blog/how-to-screen-record-on-mac)
 
@@ -48,7 +48,7 @@ QuickTime Player cannot save MP4, so here are the ways that can: HandBrake, ffmp
 
 ## [Record your screen with QuickTime Player](/blog/quicktime-screen-recording)
 
-Record your Mac screen with QuickTime Player: start the recording, add your microphone or system audio, stop it, then trim and export the .mov file.
+Record your Mac screen in QuickTime Player with your voice, the Mac's sound or both. Pick your macOS to get the steps, then stop, trim and save the file.
 
 ## [Blur faces and private details in a screen recording](/blog/blur-faces-in-video)
 
