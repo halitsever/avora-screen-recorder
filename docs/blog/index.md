@@ -32,7 +32,7 @@ Mac screen recordings are saved to the desktop as .mov files by default. How to 
 
 ## [OBS alternatives for Mac, compared](/blog/obs-alternatives-for-mac)
 
-OBS Studio is built for streaming. Other ways to record your screen on Mac, from the free built-in tools to Screen Studio and Avora, compared side by side.
+Eight OBS alternatives for Mac, sorted by job: streaming apps such as Meld and Ecamm, demo recorders, and what macOS already has.
 
 ## [Record your screen to a GIF on Mac](/blog/screen-recording-to-gif-mac)
 
@@ -60,7 +60,7 @@ Edit a Mac screen recording: trim and split in QuickTime Player, or cut, speed u
 
 ## [SRT files: what they are and how they work](/blog/what-is-an-srt-file)
 
-An SRT file is a plain text subtitle file: numbered cues with start and end times. The format with an example, how to open and edit one, and how to make one.
+Open an .srt file in the browser, see what is wrong with it, shift its timing and save it as .srt, .vtt or text. With the format explained.
 
 ## [Add captions to a video on your Mac](/blog/add-captions-to-video-mac)
 
