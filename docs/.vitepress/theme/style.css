@@ -283,4 +283,8 @@ thead th { font-weight: 600; color: var(--text); }
 .tool .found b { color: var(--text); }
 .tool .price { margin-left: 8px; font-size: 14px; color: var(--dim); }
 .tool .why { display: block; }
+.tool fieldset + fieldset { margin-top: 12px; }
+.steps .answer { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+.post .steps ol { padding-left: 22px; list-style: decimal; }
+.post .steps li + li { margin-top: 8px; }
 @media (max-width: 600px) { .tool { padding: 16px; } .post .tool .cues li { grid-template-columns: 1fr; } }
