@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="Resources/Brand/AppIcon/avora-icon-256.png" alt="Avora app icon" height="80" width="80"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Avora">
+<img src="assets/readme-banner.webp" width="100%" alt="Avora: free, open-source screen recorder for Mac"/>
 
 <p align="center">
 Open-source screen recorder for Mac with automatic click-to-zoom, a smooth cursor and backgrounds that turns a raw take into a finished, shareable video. A free alternative to Screen Studio, built with Swift and ScreenCaptureKit.<br>
