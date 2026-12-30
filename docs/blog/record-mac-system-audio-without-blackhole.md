@@ -1,71 +1,131 @@
 ---
-title: "Record Mac System Audio Without BlackHole"
+title: "BlackHole Audio on Mac: Set Up, Fix, Uninstall or Skip It"
 titleTemplate: false
-description: "Why people install BlackHole to screen record with audio on Mac, how the Multi-Output setup works, and the ways to record system audio with no virtual driver."
+description: "Pick what you need from BlackHole on Mac: set it up, fix silence or crackling, or uninstall it. Plus how to record system audio with no driver at all."
 headline: "Capture your Mac's system audio, no BlackHole needed"
 date: "2026-11-28"
-keyword: "screen recording with audio mac black hole"
-faq: [{"q": "Do I need BlackHole to record system audio on Mac?", "a": "Not any more in many cases. macOS 27 Golden Gate's Screenshot toolbar has Include System Audio, and apps built on ScreenCaptureKit, such as OBS 30+ and Avora, capture it directly."}, {"q": "Why can't I hear anything while recording with BlackHole?", "a": "The Mac's output is going only to BlackHole. Create a Multi-Output Device in Audio MIDI Setup that includes your speakers as well."}]
+updated: "2026-12-30"
+keyword: "blackhole audio mac"
+faq: [{"q": "Do I need BlackHole to record system audio on Mac?", "a": "Often not. On macOS 27 the Screenshot toolbar has Include System Audio. On macOS 13 or later, apps such as OBS record the Mac's sound directly. Avora does it from macOS 14."}, {"q": "Why can't I hear anything while using BlackHole?", "a": "The Mac is sending its sound only to BlackHole, which has no speaker. Create a Multi-Output Device in Audio MIDI Setup with your speakers first and BlackHole second, and use that as the output."}, {"q": "How do I uninstall BlackHole on Mac?", "a": "Run the uninstaller from BlackHole's GitHub page for the version you have, or delete BlackHole2ch.driver from /Library/Audio/Plug-Ins/HAL and restart Core Audio. If you installed it with Homebrew, run brew uninstall blackhole-2ch."}, {"q": "Where is BlackHole after I install it?", "a": "It is a driver, not an app, so it isn't in the Applications folder. It shows up in Audio MIDI Setup and in the Sound settings."}, {"q": "Which BlackHole should I install, 2ch or 16ch?", "a": "2ch is enough for recording the Mac's sound, which is stereo. 16ch and 64ch are for routing many channels between music apps."}]
 ---
 
 <div class="post wrap">
 
 # Capture your Mac's system audio, no BlackHole needed
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">For years, recording the Mac's own sound meant installing BlackHole, a free virtual audio driver, and rerouting the Mac's output through it. Recent macOS versions let apps capture system audio directly, so that detour is often no longer needed.</p>
+<p class="lead">BlackHole is a free audio driver that lets a recorder hear the Mac's own sound. Newer Macs can often do that without it. Pick what you need below, or see how to <a href="#record-system-audio-without-blackhole">skip BlackHole</a>.</p>
 
-## Why BlackHole became the standard answer
+<StepFinder guide="blackhole" />
 
-Before macOS 27, the Screenshot toolbar and QuickTime Player recorded the screen and a microphone, but not the sound coming out of the Mac. Apps could not simply listen to the system output. [BlackHole](https://github.com/ExistentialAudio/BlackHole) is an open source virtual audio driver that works around it: it shows up as both an output and an input device, so whatever you send to it can be recorded as if it were a microphone.
+The steps follow BlackHole's [README](https://github.com/ExistentialAudio/BlackHole) and [wiki](https://github.com/ExistentialAudio/BlackHole/wiki/Multi-Output-Device), read on 30 December 2026. The newest version that day was 0.7.1. We did not install it for this post.
 
-## The BlackHole setup, in short
+## Record system audio without BlackHole
 
-1. Install BlackHole (the 2-channel version is enough for most recordings).
-2. Open **Audio MIDI Setup**, click **+** and create a **Multi-Output Device** that includes your speakers or headphones and BlackHole.
-3. Set that Multi-Output Device as the Mac's sound output, so you hear the audio and BlackHole receives a copy.
-4. In the recorder, choose **BlackHole** as the microphone.
+| Your macOS | What to use |
+| --- | --- |
+| 27 | The Screenshot toolbar |
+| 14 to 26 | OBS or Avora |
+| 13 | OBS |
+| 12 or earlier | BlackHole |
 
-It works, but it has costs: the volume keys do not control a Multi-Output Device, you must switch the output back after recording, and recording your voice at the same time needs an Aggregate Device that combines the real microphone with BlackHole.
+### On macOS 27
 
-## Option 1: the built-in recorder on macOS 27
+1. Press <kbd>Shift</kbd> <kbd>Command</kbd> <kbd>5</kbd> and click **Options**.
+2. Choose **Include System Audio**. Pick a microphone too if you want your voice.
+3. Click **Record**.
 
-On macOS 27 Golden Gate, the Screenshot toolbar's **Options** menu has **Include System Audio**. Press <kbd>Shift</kbd> <kbd>Command</kbd> <kbd>5</kbd>, open **Options**, turn it on, pick a microphone if you want your voice too, and record. No driver, no Multi-Output Device. On macOS 26 and earlier this option is not there.
+[Apple's guide](https://support.apple.com/en-us/102618) has the rest. macOS 26 and earlier don't have this option.
 
-The macOS steps were checked against Apple's [macOS User Guide](https://support.apple.com/guide/mac-help/take-screenshots-or-screen-recordings-mh26782/mac) for macOS 27 Golden Gate and [Apple's screen recording guide](https://support.apple.com/en-us/102618) in November 2026.
+### On macOS 13 to 26
 
-## Option 2: an app that uses ScreenCaptureKit
+Use an app that asks macOS for the sound directly, through Apple's ScreenCaptureKit:
 
-Apple's ScreenCaptureKit framework, available to apps since macOS 13, can capture the audio of the whole system or of single apps together with the screen. Recorders built on it need no virtual driver:
+- **OBS Studio** 30 or later has a **macOS Audio Capture** source. The [OBS guide](https://obsproject.com/kb/macos-desktop-audio-capture-guide) shows the setup.
+- **[Avora](/)** is our free recorder for macOS 14 or later. Turn on **Record system audio** in **Settings…**. Your voice and the Mac's sound go on separate tracks.
 
-- **OBS Studio** 30 and later on macOS 13 or later has a **macOS Audio Capture** source, and its **macOS Screen Capture** source captures audio too, according to the [OBS knowledge base](https://obsproject.com/kb/macos-desktop-audio-capture-guide).
-- **[Avora](/)** records the Mac's audio with ScreenCaptureKit and leaves out its own sounds. Turn on **Record system audio** in **Settings…**.
+If BlackHole is still installed, set the Mac's output back to your speakers first.
 
-## Recording the Mac's sound and your voice with Avora
+## Only the sound, without video
 
-Avora (macOS 14 or later, free and open source) handles both sources without any routing:
+With BlackHole set up, open QuickTime Player and choose **File › New Audio Recording**. Click the arrow next to the record button and pick BlackHole as the microphone.
 
-- The **Microphone** picker in **Settings…** chooses your mic; **Record system audio** adds the Mac's sound.
-- Each source is recorded on its own track and mixed when the video is exported, so one cannot drown the other while you record.
-- The **Voice** setting processes the microphone on the Mac at export: **As recorded**, **Even level** (brings the voice to a steady level, with peaks at about −6 dBFS) or **Clear**, which removes background noise with Apple's voice isolation.
+Without BlackHole, record the screen with sound, open the video in QuickTime Player and choose **File › Export As › Audio Only**.
 
-Then record as usual with <kbd>Control</kbd> <kbd>Option</kbd> <kbd>Command</kbd> <kbd>R</kbd>. If you already set up BlackHole for another app, Avora does not need it; set your Mac's output back to your speakers. The step-by-step version, with camera and captions, is in [how to record screen and audio on Mac](/blog/how-to-record-screen-and-audio-on-mac).
+## How to install BlackHole on Mac
+
+Get it from [existential.audio](https://existential.audio/blackhole), or with Homebrew:
+
+```sh
+brew install blackhole-2ch
+```
+
+Close your audio apps first and restart the Mac afterwards. Take **2ch**: the Mac's sound is stereo, so more channels don't help. BlackHole won't appear in Applications. Look for it in **Audio MIDI Setup**.
+
+## How to uninstall BlackHole on Mac
+
+Set the Mac's sound output back to your speakers, then use the way that matches your install.
+
+**With the uninstaller.** Download the one for your version from the [README](https://github.com/ExistentialAudio/BlackHole#uninstallation-instructions) and run it.
+
+**With Homebrew**, if you installed it that way:
+
+```sh
+brew uninstall blackhole-2ch
+```
+
+**By hand.** See which version is there:
+
+```sh
+ls /Library/Audio/Plug-Ins/HAL
+```
+
+Delete that driver and restart the Mac's sound system. This is for 2ch. Change the name for 16ch or 64ch:
+
+```sh
+sudo rm -rf /Library/Audio/Plug-Ins/HAL/BlackHole2ch.driver
+sudo killall -9 coreaudiod
+```
+
+Check the name before you press Return, because `rm` deletes without asking. The folder can also hold drivers from other apps.
+
+Last, open **Audio MIDI Setup** and remove the Multi-Output or Aggregate Device you made, if it is still listed.
+
+## When BlackHole is still the better choice
+
+- You send sound from one app into another, such as a music app into a call.
+- Your Mac runs macOS 12 or earlier. BlackHole works from macOS 10.10.
+- Your recorder only accepts a microphone.
+
+A few apps don't work with a Multi-Output Device at all. The README names Apple Podcasts, Apple Messages and HDHomeRun.
 
 ## FAQ
 
 ### Do I need BlackHole to record system audio on Mac?
 
-Not any more in many cases. macOS 27 Golden Gate's Screenshot toolbar has Include System Audio, and apps built on ScreenCaptureKit, such as OBS 30+ and Avora, capture it directly.
+Often not. On macOS 27 the Screenshot toolbar has Include System Audio. On macOS 13 or later, apps such as OBS record the Mac's sound directly. Avora does it from macOS 14.
 
-### Why can't I hear anything while recording with BlackHole?
+### Why can't I hear anything while using BlackHole?
 
-The Mac's output is going only to BlackHole. Create a Multi-Output Device in Audio MIDI Setup that includes your speakers as well.
+The Mac is sending its sound only to BlackHole, which has no speaker. Create a Multi-Output Device in Audio MIDI Setup with your speakers first and BlackHole second, and use that as the output.
+
+### How do I uninstall BlackHole on Mac?
+
+Run the uninstaller from BlackHole's GitHub page for the version you have, or delete BlackHole2ch.driver from /Library/Audio/Plug-Ins/HAL and restart Core Audio. If you installed it with Homebrew, run brew uninstall blackhole-2ch.
+
+### Where is BlackHole after I install it?
+
+It is a driver, not an app, so it isn't in the Applications folder. It shows up in Audio MIDI Setup and in the Sound settings.
+
+### Which BlackHole should I install, 2ch or 16ch?
+
+2ch is enough for recording the Mac's sound, which is stereo. 16ch and 64ch are for routing many channels between music apps.
 
 ## Related posts
 
-- [How to screen record on Mac](/blog/how-to-screen-record-on-mac)
 - [How to record screen and audio on Mac](/blog/how-to-record-screen-and-audio-on-mac)
+- [QuickTime screen recording with audio](/blog/quicktime-screen-recording)
 - [OBS alternatives for Mac, compared](/blog/obs-alternatives-for-mac)
 - [All posts](/blog/)
 

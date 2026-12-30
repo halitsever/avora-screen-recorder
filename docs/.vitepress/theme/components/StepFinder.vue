@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { GUIDES } from '../steps'
+import { GUIDES, type Guide } from '../steps'
 
 const props = defineProps<{ guide: keyof typeof GUIDES }>()
-const guide = GUIDES[props.guide]
+const guide: Guide = GUIDES[props.guide]
 const first = ref(guide.first.options[0][0])
-const second = ref(guide.second.options[0][0])
+const second = ref(guide.second?.options[0][0] ?? '')
 const answer = computed(() => guide.answer(first.value, second.value))
 </script>
 
@@ -17,7 +17,7 @@ const answer = computed(() => guide.answer(first.value, second.value))
         <input v-model="first" type="radio" :name="`${props.guide}-1`" :value="id" /> {{ label }}
       </label>
     </fieldset>
-    <fieldset v-if="first !== 'unknown'">
+    <fieldset v-if="guide.second && first !== 'unknown'">
       <legend>{{ guide.second.legend }}</legend>
       <label v-for="[id, label] in guide.second.options" :key="id" class="job" :class="{ on: second === id }">
         <input v-model="second" type="radio" :name="`${props.guide}-2`" :value="id" /> {{ label }}

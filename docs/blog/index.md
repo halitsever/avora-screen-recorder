@@ -20,7 +20,7 @@ How to record your screen on a Mac with the Screenshot toolbar, QuickTime Player
 
 ## [Record Mac system audio without BlackHole](/blog/record-mac-system-audio-without-blackhole)
 
-Why people install BlackHole to screen record with audio on Mac, how the Multi-Output setup works, and the ways to record system audio with no virtual driver.
+Pick what you need from BlackHole on Mac: set it up, fix silence or crackling, or uninstall it. Plus how to record system audio with no driver at all.
 
 ## [How to record screen and audio on Mac](/blog/how-to-record-screen-and-audio-on-mac)
 
