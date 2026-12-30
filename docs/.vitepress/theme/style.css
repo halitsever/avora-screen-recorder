@@ -243,3 +243,44 @@ thead th { font-weight: 600; color: var(--text); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Tools inside blog posts: the SRT viewer and the recorder picker. */
+.tool { margin: 28px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.tool label, .tool legend, .tool summary { font-size: 15px; line-height: 1.5; color: var(--text); }
+.tool input[type='text'], .tool select, .tool textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); }
+.tool textarea { margin-top: 10px; font-family: var(--mono); font-size: 14px; line-height: 1.5; resize: vertical; }
+.tool :is(input, select, textarea, button, summary):focus-visible, .tool label:focus-within:has(input[type='file'], input[type='radio']) { outline: 2px solid var(--text); outline-offset: 2px; }
+.tool .drop { position: relative; display: block; padding: 18px; border: 1px dashed var(--faint); border-radius: 8px; text-align: center; cursor: pointer; }
+.tool .drop.over { background: var(--bg); }
+.tool .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.post .tool p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; }
+.post .tool p b { color: var(--text); overflow-wrap: anywhere; }
+.post .tool ul, .post .tool ol { margin: 12px 0 0; padding: 0; list-style: none; }
+.post .tool li { font-size: 15px; line-height: 1.5; }
+.post .tool .problems li { padding-left: 12px; border-left: 2px solid var(--faint); }
+.post .tool .cues { max-height: 340px; overflow-y: auto; gap: 0; }
+.post .tool .cues li { display: grid; grid-template-columns: 236px 1fr; gap: 2px 14px; padding: 9px 0; border-top: 1px solid var(--line); }
+.tool .time { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--dim); }
+.tool .words { white-space: pre-line; overflow-wrap: anywhere; color: var(--text); }
+.tool .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+.tool .fields :is(input, select) { margin-top: 5px; }
+.tool button { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; background: none; }
+.tool button:hover { border-color: var(--faint); }
+.tool button:disabled { opacity: 0.5; cursor: default; }
+.tool button.main { color: var(--bg); background: var(--text); }
+.tool .more { margin-top: 10px; }
+.tool .saves { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.tool details { margin-top: 18px; }
+.tool summary { cursor: pointer; }
+.post .tool .note { color: var(--dim); }
+.tool fieldset { margin: 0; padding: 0; border: 0; }
+.tool legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
+.tool .job { display: inline-block; margin: 0 8px 8px 0; padding: 8px 13px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.tool .job.on { border-color: var(--text); }
+.tool .job input { position: absolute; opacity: 0; }
+.tool .checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
+.tool .found li { padding: 11px 0; border-top: 1px solid var(--line); }
+.tool .found b { color: var(--text); }
+.tool .price { margin-left: 8px; font-size: 14px; color: var(--dim); }
+.tool .why { display: block; }
+@media (max-width: 600px) { .tool { padding: 16px; } .post .tool .cues li { grid-template-columns: 1fr; } }
