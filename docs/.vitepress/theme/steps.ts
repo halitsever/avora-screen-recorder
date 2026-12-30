@@ -1,7 +1,7 @@
 export interface Guide {
   label: string
   first: { legend: string; options: [string, string][] }
-  second: { legend: string; options: [string, string][] }
+  second?: { legend: string; options: [string, string][] }
   answer: (first: string, second: string) => { title: string; steps: string[]; note?: string }
 }
 
@@ -110,4 +110,88 @@ const audio: Guide = {
   },
 }
 
-export const GUIDES = { stop, audio }
+/** What to do about BlackHole, from its README and wiki. */
+const blackhole: Guide = {
+  label: 'Find the BlackHole steps you need',
+  first: {
+    legend: 'What do you need?',
+    options: [
+      ['setup', 'Set it up'],
+      ['voice', 'Add my voice'],
+      ['mute', 'I hear nothing'],
+      ['silent', 'The recording is silent'],
+      ['glitch', 'The sound crackles'],
+      ['volume', 'Volume keys don’t work'],
+      ['remove', 'Uninstall it'],
+    ],
+  },
+  answer(need) {
+    if (need === 'voice')
+      return {
+        title: 'Join your mic and BlackHole',
+        steps: [
+          'In Audio MIDI Setup, click + and choose Create Aggregate Device.',
+          'Tick your microphone first, then BlackHole. The built-in one has to be at the top.',
+          'Turn on Drift Correction for every device except the clock source.',
+          'In the recorder, pick the Aggregate Device as the microphone.',
+        ],
+        note: 'Keep the Multi-Output Device as the Mac’s output, so you still hear the sound.',
+      }
+    if (need === 'mute')
+      return {
+        title: 'Send the sound to your speakers too',
+        steps: [
+          'BlackHole makes no sound itself. In Audio MIDI Setup, click + and choose Create Multi-Output Device.',
+          'Tick your speakers first, then BlackHole.',
+          'Right-click the new device and choose Use This Device For Sound Output.',
+        ],
+        note: 'Already done? Untick and tick BlackHole again, so your speakers move to the top of the list.',
+      }
+    if (need === 'silent')
+      return {
+        title: 'Check these in order',
+        steps: [
+          'The recorder’s microphone is set to BlackHole, not to the Mac’s own mic.',
+          'The Mac’s output is the Multi-Output Device and BlackHole is ticked in it.',
+          'In Audio MIDI Setup, BlackHole’s input and output volume are all the way up.',
+          'In System Settings › Privacy & Security › Microphone, the recorder is switched on.',
+        ],
+      }
+    if (need === 'glitch')
+      return {
+        title: 'Turn on Drift Correction',
+        steps: [
+          'Open Audio MIDI Setup and select your Multi-Output or Aggregate Device.',
+          'Tick Drift Correction for every device except the clock source.',
+          'With AirPods, make the built-in speakers or BlackHole 2ch the clock source. The AirPods mic runs at a lower sample rate.',
+        ],
+      }
+    if (need === 'volume')
+      return {
+        title: 'Set the volume in Audio MIDI Setup',
+        steps: ['macOS can’t change the volume of a Multi-Output Device.', 'Open Audio MIDI Setup, select your speakers and move their slider.', 'After recording, set the Mac’s output back to your speakers. The keys work again.'],
+      }
+    if (need === 'remove')
+      return {
+        title: 'Remove the driver, then your devices',
+        steps: [
+          'Set the Mac’s sound output back to your speakers and close your audio apps.',
+          'Run BlackHole’s own uninstaller, or use the commands further down this page.',
+          'In Audio MIDI Setup, select the Multi-Output or Aggregate Device you made and click the minus button.',
+        ],
+      }
+    return {
+      title: 'Record the Mac’s sound with BlackHole',
+      steps: [
+        'Install BlackHole 2ch and restart the Mac.',
+        'In Audio MIDI Setup, click + and choose Create Multi-Output Device. Tick your speakers first, then BlackHole.',
+        'Right-click the new device and choose Use This Device For Sound Output.',
+        'In the recorder, pick BlackHole as the microphone and record.',
+        'Afterwards, set the output back to your speakers.',
+      ],
+      note: 'On macOS 27 you can skip all of this. See below.',
+    }
+  },
+}
+
+export const GUIDES = { stop, audio, blackhole }
