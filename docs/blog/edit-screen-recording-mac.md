@@ -67,7 +67,7 @@ Avora can: select a clip and choose a speed up to 8x, or use Speed Up Typing to 
 
 - [Auto zoom in screen recordings: how it works](/blog/auto-zoom-screen-recording)
 - [Record your screen with QuickTime Player](/blog/quicktime-screen-recording)
-- [Blur faces and private details in a screen recording](/blog/blur-faces-in-video)
+- [Blur faces in a video or photo](/blog/blur-faces-in-video)
 - [All posts](/blog/)
 
 </div>
