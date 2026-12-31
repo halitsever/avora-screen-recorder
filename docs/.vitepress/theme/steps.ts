@@ -194,4 +194,46 @@ const blackhole: Guide = {
   },
 }
 
-export const GUIDES = { stop, audio, blackhole }
+/** How to get the wanted sound into a screen recording, by macOS version. */
+const record: Guide = {
+  label: 'Find the steps for a screen recording with sound',
+  first: { legend: 'What should be heard?', options: [['mac', 'The Mac’s sound'], ['voice', 'My voice'], ['both', 'Both']] },
+  second: { legend: 'Which macOS?', options: [['new', 'macOS 27'], ['mid', 'macOS 14 to 26'], ['old', 'macOS 13 or earlier']] },
+  answer(sound, os) {
+    const open = 'Press Shift-Command-5 and click Options.'
+    const go = 'Choose what to record and click Record. Stop with Command-Control-Esc.'
+    if (sound === 'voice')
+      return {
+        title: 'Use the Mac’s own recorder',
+        steps: [open, 'Under Microphone, choose your mic. With None, the recording is silent.', go],
+        note: 'This works the same on every macOS since Mojave.',
+      }
+    if (os === 'new')
+      return {
+        title: 'Use the Mac’s own recorder',
+        steps: [open, 'Choose Include System Audio.', sound === 'both' ? 'Under Microphone, choose your mic as well.' : 'Set Microphone to None.', go],
+        note: sound === 'both' ? 'Wear headphones, or the mic picks up the speakers too.' : undefined,
+      }
+    if (os === 'mid')
+      return {
+        title: 'Use a recorder that takes the Mac’s sound',
+        steps: [
+          'The Mac’s own recorder can’t do it on this version. Install Avora or OBS Studio, both free.',
+          sound === 'both' ? 'In Avora, open Settings, turn on Record system audio and choose your microphone.' : 'In Avora, open Settings, turn on Record system audio and leave the microphone off.',
+          'In OBS, add a macOS Screen Capture or macOS Audio Capture source.',
+          'Allow Screen Recording when macOS asks, then record.',
+        ],
+      }
+    return {
+      title: 'Use OBS on macOS 13, BlackHole before that',
+      steps: [
+        'On macOS 13, add a macOS Audio Capture source in OBS Studio.',
+        'On macOS 12 or earlier, install the BlackHole audio driver and send the Mac’s sound to it.',
+        sound === 'both' ? 'Add your microphone: as a second source in OBS, or joined with BlackHole in an Aggregate Device.' : 'With BlackHole, press Shift-Command-5 and choose it under Microphone.',
+      ],
+      note: 'The BlackHole steps are in the post linked below.',
+    }
+  },
+}
+
+export const GUIDES = { stop, audio, blackhole, record }

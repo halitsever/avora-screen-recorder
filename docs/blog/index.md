@@ -24,7 +24,7 @@ Pick what you need from BlackHole on Mac: set it up, fix silence or crackling, o
 
 ## [How to record screen and audio on Mac](/blog/how-to-record-screen-and-audio-on-mac)
 
-Record your Mac's screen with your voice and the Mac's own sound: the built-in options by macOS version, then a voice-over with camera and captions.
+Screen record on a Mac with its own sound, your voice or both: steps for your macOS version, and a check that tells you why a recording is silent.
 
 ## [Where do screen recordings go on Mac?](/blog/where-do-screen-recordings-go-on-mac)
 
