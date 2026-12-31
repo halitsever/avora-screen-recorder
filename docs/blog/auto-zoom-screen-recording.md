@@ -62,7 +62,7 @@ Yes. In Avora's editor you can remove, move, resize or add zooms, change their l
 
 - [How to screen record on Mac](/blog/how-to-screen-record-on-mac)
 - [OBS alternatives for Mac, compared](/blog/obs-alternatives-for-mac)
-- [Record your screen to a GIF on Mac](/blog/screen-recording-to-gif-mac)
+- [Convert a screen recording from MOV to GIF](/blog/screen-recording-to-gif-mac)
 - [All posts](/blog/)
 
 </div>

@@ -284,6 +284,12 @@ thead th { font-weight: 600; color: var(--text); }
 .tool .price { margin-left: 8px; font-size: 14px; color: var(--dim); }
 .tool .why { display: block; }
 .tool fieldset + fieldset { margin-top: 12px; }
+.tool.gif video, .tool.gif img { display: block; width: auto; max-width: 100%; height: auto; max-height: 420px; margin: 16px auto 0; border-radius: 8px; }
+.tool.gif .fields { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tool .check { display: block; margin-top: 14px; }
+.post .tool .hint { margin-top: 8px; font-size: 14px; color: var(--dim); }
+.tool .result { margin-top: 20px; border-top: 1px solid var(--line); }
+.post .tool .save { display: inline-block; padding: 9px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--text); }
 .steps .answer { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .post .steps ol { padding-left: 22px; list-style: decimal; }
 .post .steps li + li { margin-top: 8px; }
