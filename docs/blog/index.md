@@ -42,9 +42,9 @@ Turn a .mov screen recording into a GIF in your browser, without uploading it. P
 
 How a screen recorder with auto zoom decides where and when to zoom: click windows, focus regions, springs, motion blur and a cursor drawn after recording.
 
-## [Convert a MOV file to MP4 on a Mac](/blog/mov-to-mp4-mac)
+## [Convert MOV to MP4 on a Mac or in any browser](/blog/mov-to-mp4-mac)
 
-QuickTime Player cannot save MP4, so here are the ways that can: HandBrake, ffmpeg in Terminal, or a recorder that exports MP4 to begin with. No upload needed.
+Turn a MOV into an MP4 in your browser. The picture and sound are not encoded again, so nothing gets worse, and the file never leaves your device.
 
 ## [Record your screen with QuickTime Player](/blog/quicktime-screen-recording)
 
