@@ -62,7 +62,7 @@ It works, but the file is uploaded to someone else's server. For screen recordin
 ## Related posts
 
 - [Where do screen recordings go on Mac?](/blog/where-do-screen-recordings-go-on-mac)
-- [Record your screen to a GIF on Mac](/blog/screen-recording-to-gif-mac)
+- [Convert a screen recording from MOV to GIF](/blog/screen-recording-to-gif-mac)
 - [Record your screen with QuickTime Player](/blog/quicktime-screen-recording)
 - [All posts](/blog/)
 

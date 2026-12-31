@@ -34,9 +34,9 @@ Mac screen recordings are saved to the desktop as .mov files by default. How to 
 
 Eight OBS alternatives for Mac, sorted by job: streaming apps such as Meld and Ecamm, demo recorders, and what macOS already has.
 
-## [Record your screen to a GIF on Mac](/blog/screen-recording-to-gif-mac)
+## [MOV to GIF: convert a screen recording on Mac](/blog/screen-recording-to-gif-mac)
 
-macOS records screen video as .mov, not GIF. How to record your screen straight to a GIF on Mac, convert an existing recording, and keep the file small.
+Turn a .mov screen recording into a GIF in your browser, without uploading it. Plus the ffmpeg command, recording straight to GIF, and smaller files.
 
 ## [Auto zoom in screen recordings: how it works](/blog/auto-zoom-screen-recording)
 

@@ -2,6 +2,7 @@ import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
 import BackgroundPicker from './components/BackgroundPicker.vue'
 import DocSection from './components/DocSection.vue'
+import GifTool from './components/GifTool.vue'
 import HeroSection from './components/HeroSection.vue'
 import InfoCard from './components/InfoCard.vue'
 import RecorderPicker from './components/RecorderPicker.vue'
@@ -13,7 +14,7 @@ import './style.css'
 export default {
   Layout,
   enhanceApp({ app }) {
-    const components = { BackgroundPicker, DocSection, HeroSection, InfoCard, RecorderPicker, SrtTool, StepFinder }
+    const components = { BackgroundPicker, DocSection, GifTool, HeroSection, InfoCard, RecorderPicker, SrtTool, StepFinder }
     for (const [name, component] of Object.entries(components)) app.component(name, component)
   },
 } satisfies Theme
