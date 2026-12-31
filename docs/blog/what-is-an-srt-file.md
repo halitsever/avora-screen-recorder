@@ -102,7 +102,7 @@ Yes. Avora writes one from the speech in a screen recording when Save captions a
 
 ## Related posts
 
-- [Convert a MOV file to MP4 on a Mac](/blog/mov-to-mp4-mac)
+- [Convert MOV to MP4 on a Mac or in any browser](/blog/mov-to-mp4-mac)
 - [Editing a screen recording on a Mac](/blog/edit-screen-recording-mac)
 - [Add captions to a video on your Mac](/blog/add-captions-to-video-mac)
 - [All posts](/blog/)

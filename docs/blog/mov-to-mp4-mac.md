@@ -1,26 +1,63 @@
 ---
-title: "MOV to MP4 on Mac: Convert Without Uploading"
+title: "MOV to MP4 Converter: Free, No Upload, Same Quality"
 titleTemplate: false
-description: "QuickTime Player cannot save MP4, so here are the ways that can: HandBrake, ffmpeg in Terminal, or a recorder that exports MP4 to begin with. No upload needed."
-headline: "Convert a MOV file to MP4 on a Mac"
+description: "Turn a MOV into an MP4 in your browser. The picture and sound are not encoded again, so nothing gets worse, and the file never leaves your device."
+headline: "Convert MOV to MP4 on a Mac or in any browser"
 date: "2026-11-28"
-keyword: ".mov to mp4"
-faq: [{"q": "Can QuickTime convert MOV to MP4?", "a": "No. QuickTime Player's Export As writes QuickTime movies (.mov), and Apple's guide says it doesn't export MP4."}, {"q": "Does converting MOV to MP4 lose quality?", "a": "Not with ffmpeg's -c copy, which moves the existing streams into a new container. A re-encode, as HandBrake does, can lose some quality depending on the settings."}, {"q": "Is it safe to convert MOV to MP4 online?", "a": "It works, but the file is uploaded to someone else's server. For screen recordings that show private information, converting on the Mac is the safer choice."}]
+updated: "2026-12-31"
+keyword: "convert mov to mp4 mac"
+faq: [{"q": "Does converting MOV to MP4 lose quality?", "a": "Not with this converter, which copies the picture and sound as they are into an MP4 file. A converter that encodes the video again, such as HandBrake, loses a little."}, {"q": "Can I just rename .mov to .mp4?", "a": "Apple suggests it for H.264 files, and it often works. The inside is still a QuickTime movie, though, so a website or app can refuse it. Then you need a real MP4, which this converter writes."}, {"q": "Can QuickTime Player export MP4?", "a": "No. Export As writes QuickTime movies (.mov). macOS has a Terminal command, avconvert, that can write an MP4 without installing anything."}, {"q": "Is it safe to convert a video online?", "a": "Most online converters upload the file to their server. This one does the work in your browser, so a recording with private details stays on your device."}, {"q": "Can I convert iPhone videos?", "a": "Yes. They are usually HEVC with AAC sound, and both fit in an MP4. The place and camera details are left out of the new file."}]
 ---
 
 <div class="post wrap">
 
-# Convert a MOV file to MP4 on a Mac
+# Convert MOV to MP4 on a Mac or in any browser
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-12-31">Updated 31 December 2026</time></p>
 
-<p class="lead">Screen recordings made with the Mac's own tools are .mov files. Most players and sites accept them, but some upload forms, older Windows apps and messaging tools want .mp4. Both are containers that usually hold the same H.264 or HEVC video, so the conversion is quick, and you can do it on the Mac without sending the file to a website.</p>
+<p class="lead">Choose your .mov files and save them as .mp4. The converter runs on your own device, so there is no upload and no size limit from us. It works with the usual recordings from a Mac or an iPhone.</p>
 
-## Why QuickTime Player is not enough
+<MovTool />
 
-QuickTime Player's **File › Export As** offers 4K, 1080p, 720p, 480p and Audio Only. Every video choice writes a QuickTime movie, and Apple's [QuickTime Player's export guide](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac) says it plainly: QuickTime Player doesn't export movies as MP4 videos. Renaming the file from .mov to .mp4 sometimes plays, but it is not a conversion, so it is not a reliable fix.
+## Why this takes no time
 
-## HandBrake (free, with a window)
+MOV and MP4 are two kinds of package. Inside, a Mac or iPhone recording normally has H.264 or HEVC video and AAC sound, and both packages can hold those. So the converter leaves the picture and sound alone and writes a new list of contents around them. A 15-second test recording took a few milliseconds.
+
+It does not work when the inside does not fit in an MP4. ProRes video and uncompressed sound, as some cameras and editing apps save them, have to be encoded again. The converter tells you if that is the case.
+
+## In Terminal, without installing anything
+
+macOS comes with a command named `avconvert`. This one also copies the video without encoding it:
+
+```bash
+avconvert -s "Screen Recording.mov" -p PresetPassthrough -o "Screen Recording.mp4"
+```
+
+For ProRes or uncompressed sound, let it encode the file again:
+
+```bash
+avconvert -s "Clip.mov" -p PresetHighestQuality -o "Clip.mp4"
+```
+
+Both were tested on macOS 26.7. The first gave a real MP4 from an H.264 recording. The second did so for a ProRes file and for a recording with uncompressed sound.
+
+To convert every .mov in a folder, go there with `cd` and run:
+
+```bash
+for f in *.mov; do avconvert -s "$f" -p PresetPassthrough -o "${f%.mov}.mp4"; done
+```
+
+Videos copied from an iPhone often end in capital letters. For those, write `.MOV` in both places.
+
+## In QuickTime Player and iMovie
+
+QuickTime Player cannot do it. **File › Export As** writes QuickTime movies, and Apple's [export guide](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac) says that it does not export MP4.
+
+iMovie can. Start a new movie, import the .mov, add it to the movie, then click the **Share** button and choose **Export File**. It encodes the video again, so it takes longer. Apple has the [full steps](https://support.apple.com/en-us/120755).
+
+The same Apple page has a shorter way for H.264 files: change the ending of the name from .mov to .mp4. That changes only the name, so if a website still refuses the file, make a real MP4 with the converter above.
+
+## HandBrake, to make the file smaller
 
 [HandBrake](https://handbrake.fr) is a free, open source video converter for Mac, Windows and Linux.
 
@@ -31,9 +68,9 @@ QuickTime Player's **File › Export As** offers 4K, 1080p, 720p, 480p and Audio
 
 HandBrake re-encodes the video, which takes a while for long files and can make the file smaller. Its [container documentation](https://handbrake.fr/docs/en/latest/technical/containers.html) notes that it may name the file .m4v when chapters or AC3 audio are enabled; there is a preference to keep .mp4.
 
-## ffmpeg (Terminal, no re-encode)
+## ffmpeg
 
-When the .mov already holds H.264 or HEVC video and AAC audio, which is what Mac screen recordings normally contain, ffmpeg can copy the streams into an MP4 container without touching the picture:
+If you have ffmpeg, it can copy the streams too:
 
 ```bash
 ffmpeg -i "Screen Recording.mov" -c copy "Screen Recording.mp4"
@@ -47,17 +84,25 @@ ffmpeg -i "Screen Recording.mov" -c copy "Screen Recording.mp4"
 
 ## FAQ
 
-### Can QuickTime convert MOV to MP4?
-
-No. QuickTime Player's Export As writes QuickTime movies (.mov), and Apple's guide says it doesn't export MP4.
-
 ### Does converting MOV to MP4 lose quality?
 
-Not with ffmpeg's -c copy, which moves the existing streams into a new container. A re-encode, as HandBrake does, can lose some quality depending on the settings.
+Not with this converter, which copies the picture and sound as they are into an MP4 file. A converter that encodes the video again, such as HandBrake, loses a little.
 
-### Is it safe to convert MOV to MP4 online?
+### Can I just rename .mov to .mp4?
 
-It works, but the file is uploaded to someone else's server. For screen recordings that show private information, converting on the Mac is the safer choice.
+Apple suggests it for H.264 files, and it often works. The inside is still a QuickTime movie, though, so a website or app can refuse it. Then you need a real MP4, which this converter writes.
+
+### Can QuickTime Player export MP4?
+
+No. Export As writes QuickTime movies (.mov). macOS has a Terminal command, avconvert, that can write an MP4 without installing anything.
+
+### Is it safe to convert a video online?
+
+Most online converters upload the file to their server. This one does the work in your browser, so a recording with private details stays on your device.
+
+### Can I convert iPhone videos?
+
+Yes. They are usually HEVC with AAC sound, and both fit in an MP4. The place and camera details are left out of the new file.
 
 ## Related posts
 

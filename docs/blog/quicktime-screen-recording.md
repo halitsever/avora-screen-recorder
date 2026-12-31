@@ -106,7 +106,7 @@ No. The Windows version was QuickTime 7, which Apple no longer supports. On Wind
 
 - [How to stop a screen recording on Mac](/blog/how-to-stop-screen-recording-on-mac)
 - [How to record screen and audio on Mac](/blog/how-to-record-screen-and-audio-on-mac)
-- [Convert a MOV file to MP4 on a Mac](/blog/mov-to-mp4-mac)
+- [Convert MOV to MP4 on a Mac or in any browser](/blog/mov-to-mp4-mac)
 - [All posts](/blog/)
 
 </div>
