@@ -50,9 +50,9 @@ QuickTime Player cannot save MP4, so here are the ways that can: HandBrake, ffmp
 
 Record your Mac screen in QuickTime Player with your voice, the Mac's sound or both. Pick your macOS to get the steps, then stop, trim and save the file.
 
-## [Blur faces and private details in a screen recording](/blog/blur-faces-in-video)
+## [Blur faces in a video or photo](/blog/blur-faces-in-video)
 
-Blur faces, email addresses and card numbers in a video on Mac: what iMovie and QuickTime cannot do, and how Avora finds and blurs them on your Mac.
+Blur or black out faces in a video or photo right in your browser, free and without uploading it. Also: YouTube's own blur, Photos on Mac, and automatic blur.
 
 ## [Editing a screen recording on a Mac](/blog/edit-screen-recording-mac)
 
